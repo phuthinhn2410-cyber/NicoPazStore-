@@ -92,13 +92,8 @@
 <footer class="nr-footer">
     <div class="nr-footer-grid">
         <div class="nr-footer-col">
-            <div class="nr-footer-logo" style="display:inline-flex; align-items:center; gap:10px; color:#ffffff;">
-                <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="2" y="2" width="32" height="32" rx="4" stroke="currentColor" stroke-width="2.6"/>
-                    <path d="M10.5 9.5H15V16.6L21.8 9.5H26.8L19.5 17.3L27.2 26.5H21.9L16.3 19.6L15 21V26.5H10.5V9.5Z" fill="currentColor"/>
-                    <path d="M27.5 6.5L28.6 9.1L31.2 10.2L28.6 11.3L27.5 13.9L26.4 11.3L23.8 10.2L26.4 9.1L27.5 6.5Z" fill="currentColor"/>
-                </svg>
-                <span style="letter-spacing:2.4px;">KENTO&reg;</span>
+            <div class="nr-footer-logo" style="display:inline-flex; align-items:center;">
+                <img src="https://bizweb.dktcdn.net/100/493/598/themes/946486/assets/logo.png?1791799700011" alt="Logo" style="height:28px; width:auto; display:block; object-fit:contain; filter:brightness(0) invert(1);" loading="lazy" decoding="async" />
             </div>
             <p>Local Brand Streetwear đương đại — tối giản trong đường cắt, chất liệu cotton heavyweight tuyển chọn và tinh thần đường phố không giới hạn.</p>
             <p>Flagship Store: 54 Nguyễn Lương Bằng, Liên Chiểu, Đà Nẵng</p>

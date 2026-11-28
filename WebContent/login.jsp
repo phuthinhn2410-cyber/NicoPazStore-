@@ -106,13 +106,8 @@
 <body>
     <div class="auth-card">
         <div class="auth-body">
-            <a href="HomeServlet" class="brand-logo" style="gap:10px; letter-spacing:2.4px; color:#000000;">
-                <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="2" y="2" width="32" height="32" rx="4" stroke="currentColor" stroke-width="2.6"/>
-                    <path d="M10.5 9.5H15V16.6L21.8 9.5H26.8L19.5 17.3L27.2 26.5H21.9L16.3 19.6L15 21V26.5H10.5V9.5Z" fill="currentColor"/>
-                    <path d="M27.5 6.5L28.6 9.1L31.2 10.2L28.6 11.3L27.5 13.9L26.4 11.3L23.8 10.2L26.4 9.1L27.5 6.5Z" fill="currentColor"/>
-                </svg>
-                <span style="font-size:30px; font-weight:800;">KENTO&reg;</span>
+            <a href="HomeServlet" class="brand-logo" aria-label="Trang chủ">
+                <img src="https://bizweb.dktcdn.net/100/493/598/themes/946486/assets/logo.png?1791799700011" alt="Logo" style="height:32px; width:auto; display:block; margin:0 auto; object-fit:contain;" />
             </a>
             <p class="auth-sub">Đăng nhập tài khoản thành viên KENTO&reg; Studio</p>
 

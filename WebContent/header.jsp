@@ -99,6 +99,12 @@
         text-transform: uppercase;
         color: #000000;
     }
+    .nr-logo-img {
+        height: 28px;
+        width: auto;
+        display: block;
+        object-fit: contain;
+    }
 
     .nr-menu-btn, .nr-icon-btn {
         position: relative;
@@ -336,6 +342,7 @@
         .nr-header { padding: 0 16px; height: 60px; }
         .nr-right { gap: 18px; }
         .nr-logo-word { font-size: 22px; }
+        .nr-logo-img { height: 22px; }
     }
 </style>
 
@@ -355,14 +362,9 @@
             <% } %>
         </div>
 
-        <!-- GIỮA: LOGO KENTO MONOGRAM + WORDMARK -->
-        <a href="HomeServlet" class="nr-logo" aria-label="KENTO STUDIO" style="gap:9px; color:#000000;">
-            <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <rect x="2" y="2" width="32" height="32" rx="4" stroke="currentColor" stroke-width="2.6"/>
-                <path d="M10.5 9.5H15V16.6L21.8 9.5H26.8L19.5 17.3L27.2 26.5H21.9L16.3 19.6L15 21V26.5H10.5V9.5Z" fill="currentColor"/>
-                <path d="M27.5 6.5L28.6 9.1L31.2 10.2L28.6 11.3L27.5 13.9L26.4 11.3L23.8 10.2L26.4 9.1L27.5 6.5Z" fill="currentColor"/>
-            </svg>
-            <span class="nr-logo-word" style="letter-spacing:2.4px; font-weight:800;">KENTO<sup style="font-size:10px; font-weight:700; margin-left:1px; top:-0.55em; position:relative;">&reg;</sup></span>
+        <!-- GIỮA: LOGO THƯƠNG HIỆU -->
+        <a href="HomeServlet" class="nr-logo" aria-label="Trang chủ">
+            <img src="https://bizweb.dktcdn.net/100/493/598/themes/946486/assets/logo.png?1791799700011" alt="Logo" class="nr-logo-img" />
         </a>
 
         <!-- PHẢI: ĐÚNG 3 ICON TÌM KIẾM - GIỎ HÀNG - TÀI KHOẢN CHUẨN LEVENTS -->
