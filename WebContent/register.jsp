@@ -73,7 +73,7 @@
     <div class="auth-card">
         <div class="auth-body">
             <a href="HomeServlet" class="brand-logo" aria-label="Trang chủ">
-                <img src="https://bizweb.dktcdn.net/100/493/598/themes/946486/assets/logo.png?1791799700011" alt="Logo" style="height:32px; width:auto; display:block; margin:0 auto; object-fit:contain;" />
+                <img src="https://bizweb.dktcdn.net/100/493/598/themes/946486/assets/logo.png?1791799700011" alt="Logo" style="height:50px; width:auto; display:block; margin:0 auto; object-fit:contain;" />
             </a>
             <p class="auth-sub">Tạo tài khoản thành viên KENTO&reg; Club</p>
 

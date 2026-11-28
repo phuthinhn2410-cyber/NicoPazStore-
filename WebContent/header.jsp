@@ -100,7 +100,7 @@
         color: #000000;
     }
     .nr-logo-img {
-        height: 28px;
+        height: 50px;
         width: auto;
         display: block;
         object-fit: contain;
@@ -342,7 +342,7 @@
         .nr-header { padding: 0 16px; height: 60px; }
         .nr-right { gap: 18px; }
         .nr-logo-word { font-size: 22px; }
-        .nr-logo-img { height: 22px; }
+        .nr-logo-img { height: 40px; }
     }
 </style>
 
