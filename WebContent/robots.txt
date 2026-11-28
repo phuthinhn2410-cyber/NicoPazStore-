@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /AdminProductServlet
+Disallow: /admin-products.jsp
+Disallow: /cart.jsp
+Disallow: /orders.jsp
+Disallow: /wishlist.jsp
+Sitemap: /sitemap.xml

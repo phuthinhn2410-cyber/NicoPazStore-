@@ -1,0 +1,7 @@
+build/
+deploy/
+.settings/
+.metadata/
+WebContent/WEB-INF/classes/
+*.log
+setup_kento_domain.bat

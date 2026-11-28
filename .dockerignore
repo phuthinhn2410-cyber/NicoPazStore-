@@ -1,0 +1,6 @@
+build/
+deploy/
+.settings/
+.metadata/
+*.log
+setup_kento_domain.bat
