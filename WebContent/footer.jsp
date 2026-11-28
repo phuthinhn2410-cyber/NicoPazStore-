@@ -93,7 +93,7 @@
     <div class="nr-footer-grid">
         <div class="nr-footer-col">
             <div class="nr-footer-logo" style="display:inline-flex; align-items:center; margin-left:-16px;">
-                <img src="https://bizweb.dktcdn.net/100/493/598/themes/946486/assets/logo.png?1791799700011" alt="Logo" style="height:48px; width:auto; display:block; object-fit:contain; filter:brightness(0) invert(1);" loading="lazy" decoding="async" />
+                <img src="https://bizweb.dktcdn.net/100/493/598/themes/946486/assets/logo.png?1791799700011" alt="LENINN" style="height:48px; width:auto; display:block; object-fit:contain; filter:invert(1) contrast(1.4); mix-blend-mode:screen;" loading="lazy" decoding="async" />
             </div>
             <p>Local Brand Streetwear đương đại — tối giản trong đường cắt, chất liệu cotton heavyweight tuyển chọn và tinh thần đường phố không giới hạn.</p>
             <p>Flagship Store: 54 Nguyễn Lương Bằng, Liên Chiểu, Đà Nẵng</p>
