@@ -9,7 +9,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng Ký — KENTO&reg; STUDIO</title>
+    <title>Đăng Ký — LENINN&reg; STUDIO</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -75,7 +75,7 @@
             <a href="HomeServlet" class="brand-logo" aria-label="Trang chủ">
                 <img src="https://bizweb.dktcdn.net/100/493/598/themes/946486/assets/logo.png?1791799700011" alt="Logo" style="height:50px; width:auto; display:block; margin:0 auto; object-fit:contain;" />
             </a>
-            <p class="auth-sub">Tạo tài khoản thành viên KENTO&reg; Club</p>
+            <p class="auth-sub">Tạo tài khoản thành viên LENINN&reg; Club</p>
 
             <% if (request.getAttribute("error") != null) { %>
                 <div class="alert-err"><%= request.getAttribute("error") %></div>
@@ -95,7 +95,7 @@
                 <a href="HomeServlet" style="color:#71717a; font-weight:500;">&larr; Quay lại cửa hàng</a>
             </div>
         </div>
-        <div class="auth-foot">KENTO&reg; STUDIO &bull; LOCAL STREETWEAR</div>
+        <div class="auth-foot">LENINN&reg; STUDIO &bull; LOCAL STREETWEAR</div>
     </div>
 </body>
 </html>

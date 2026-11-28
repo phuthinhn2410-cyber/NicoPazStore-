@@ -440,13 +440,13 @@
     <div class="nr-drawer-body">
         <!-- PANEL CHÍNH -->
         <div id="nr-panel-main" class="nr-drawer-panel active">
-            <a href="ShopServlet?collection=Hello+Kitty" class="nr-drawer-item featured">KENTO&reg; x HELLO KITTY</a>
+            <a href="ShopServlet?collection=Hello+Kitty" class="nr-drawer-item featured">LENINN&reg; x HELLO KITTY</a>
             <a href="ShopServlet?collection=NEW" class="nr-drawer-item">NEW ARRIVAL</a>
             <a href="ShopServlet" class="nr-drawer-item">ALL PRODUCTS</a>
-            <a href="ShopServlet?collection=Áo+Thun" class="nr-drawer-item">KENTO&reg; TEE</a>
-            <a href="ShopServlet?collection=Baby+Tee" class="nr-drawer-item">KENTO&reg; BABY TEE</a>
-            <a href="ShopServlet?collection=JEANS" class="nr-drawer-item">KENTO&reg; JEANS</a>
-            <a href="ShopServlet?collection=Hoodie+%26+Jacket" class="nr-drawer-item">KENTO&reg; HOODIE &amp; SWEATSHIRT</a>
+            <a href="ShopServlet?collection=Áo+Thun" class="nr-drawer-item">LENINN&reg; TEE</a>
+            <a href="ShopServlet?collection=Baby+Tee" class="nr-drawer-item">LENINN&reg; BABY TEE</a>
+            <a href="ShopServlet?collection=JEANS" class="nr-drawer-item">LENINN&reg; JEANS</a>
+            <a href="ShopServlet?collection=Hoodie+%26+Jacket" class="nr-drawer-item">LENINN&reg; HOODIE &amp; SWEATSHIRT</a>
             <a href="ShopServlet?collection=BEST+SELLER" class="nr-drawer-item">BEST SELLERS</a>
 
             <button type="button" class="nr-drawer-item" onclick="showNrPanel('tops', 'TOPS')">
@@ -461,15 +461,15 @@
                 <span>ACCESSORIES</span>
                 <span class="nr-chevron">&#8250;</span>
             </button>
-            <button type="button" class="nr-drawer-item" onclick="showNrPanel('stores', 'KENTO® STORES')">
-                <span>KENTO&reg; STORES</span>
+            <button type="button" class="nr-drawer-item" onclick="showNrPanel('stores', 'LENINN® STORES')">
+                <span>LENINN&reg; STORES</span>
                 <span class="nr-chevron">&#8250;</span>
             </button>
 
             <div class="nr-drawer-sub">
                 <a href="HomeServlet#story" onclick="closeNrDrawer()">About us</a>
-                <a href="register.jsp">KENTO&reg; Membership</a>
-                <a href="javascript:void(0)" onclick="alert('KENTO® Studio đang tuyển dụng Nhân viên bán hàng & Stylist tại Đà Nẵng, TP.HCM và Hà Nội. Liên hệ: hr@noirstudio.vn');">Recruitment</a>
+                <a href="register.jsp">LENINN&reg; Membership</a>
+                <a href="javascript:void(0)" onclick="alert('LENINN® Studio đang tuyển dụng Nhân viên bán hàng & Stylist tại Đà Nẵng, TP.HCM và Hà Nội. Liên hệ: hr@leninn.vn');">Recruitment</a>
                 <a href="OrderServlet">Customer Care</a>
             </div>
         </div>
@@ -502,7 +502,7 @@
         <!-- PANEL STORES -->
         <div id="nr-panel-stores" class="nr-drawer-panel">
             <div style="padding:26px 24px; line-height:1.85; color:#3f3f46; font-size:14px;">
-                <p style="margin-top:0; font-weight:800; color:#0a0a0a; letter-spacing:1px; text-transform:uppercase;">KENTO&reg; FLAGSHIP STORES</p>
+                <p style="margin-top:0; font-weight:800; color:#0a0a0a; letter-spacing:1px; text-transform:uppercase;">LENINN&reg; FLAGSHIP STORES</p>
                 <p><strong>Đà Nẵng Flagship:</strong><br/>54 Nguyễn Lương Bằng, Liên Chiểu, Đà Nẵng</p>
                 <p><strong>TP. Hồ Chí Minh:</strong><br/>139E Nguyễn Trãi, Quận 1, TP. HCM</p>
                 <p><strong>Hà Nội Store:</strong><br/>82 Phạm Ngọc Thạch, Đống Đa, Hà Nội</p>

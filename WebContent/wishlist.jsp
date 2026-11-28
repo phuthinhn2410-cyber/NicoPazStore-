@@ -12,7 +12,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sản Phẩm Yêu Thích — KENTO&reg; STUDIO</title>
+    <title>Sản Phẩm Yêu Thích — LENINN&reg; STUDIO</title>
     <style>
         body { background: #fafafa; margin: 0; color: #0a0a0a; }
         .wl-wrap { max-width: 1280px; margin: 36px auto 72px; padding: 0 24px; }

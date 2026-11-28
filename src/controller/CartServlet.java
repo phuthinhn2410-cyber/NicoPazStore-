@@ -192,7 +192,7 @@ public class CartServlet extends HttpServlet {
             if (orderId > 0) {
                 session.removeAttribute("cart");
                 session.removeAttribute("appliedVoucher");
-                request.setAttribute("orderSuccess", "Đặt hàng thành công (Mã đơn #" + orderId + ")! Cảm ơn " + customerName + " đã mua sắm tại KENTO® STUDIO.");
+                request.setAttribute("orderSuccess", "Đặt hàng thành công (Mã đơn #" + orderId + ")! Cảm ơn " + customerName + " đã mua sắm tại LENINN® STUDIO.");
                 request.setAttribute("lastOrderId", orderId);
             } else {
                 request.setAttribute("orderError", "Có lỗi xảy ra khi đặt hàng, vui lòng thử lại!");

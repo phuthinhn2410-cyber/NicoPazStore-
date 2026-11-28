@@ -28,7 +28,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard — KENTO&reg; STUDIO</title>
+    <title>Admin Dashboard — LENINN&reg; STUDIO</title>
     <style>
         body { background: #fafafa; margin: 0; color: #0a0a0a; }
         .adm-wrap { max-width: 1360px; margin: 32px auto 72px; padding: 0 24px; }
@@ -153,7 +153,7 @@
 
     <div class="adm-wrap">
         <div class="adm-top">
-            <h1>KENTO&reg; Admin Dashboard</h1>
+            <h1>LENINN&reg; Admin Dashboard</h1>
             <a href="HomeServlet" style="color:#52525b; font-size:13px; font-weight:700; text-decoration:none;">&larr; Xem cửa hàng</a>
         </div>
 
@@ -245,7 +245,7 @@
                     <form action="AdminProductServlet" method="POST" class="adm-form">
                         <input type="hidden" name="id" value="<%= (editP != null) ? editP.getId() : "" %>" />
                         <label>Tên sản phẩm</label>
-                        <input type="text" name="name" value="<%= (editP != null) ? editP.getName() : "" %>" placeholder="VD: KENTO® Boxy Tee 280GSM" required />
+                        <input type="text" name="name" value="<%= (editP != null) ? editP.getName() : "" %>" placeholder="VD: LENINN® Boxy Tee 280GSM" required />
 
                         <div class="adm-form-2col">
                             <div>

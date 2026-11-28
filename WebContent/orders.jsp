@@ -15,7 +15,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đơn Hàng Của Tôi — KENTO&reg; STUDIO</title>
+    <title>Đơn Hàng Của Tôi — LENINN&reg; STUDIO</title>
     <style>
         body { background: #fafafa; margin: 0; color: #0a0a0a; }
         .ord-wrap { max-width: 1080px; margin: 36px auto 72px; padding: 0 24px; }
@@ -93,7 +93,7 @@
 
         <% if (orders == null || orders.isEmpty()) { %>
             <div class="ord-card" style="padding:52px 20px; text-align:center; color:#71717a;">
-                <p style="margin:0 0 18px;">Bạn chưa có đơn hàng nào tại KENTO&reg; Studio.</p>
+                <p style="margin:0 0 18px;">Bạn chưa có đơn hàng nào tại LENINN&reg; Studio.</p>
                 <a href="HomeServlet#shop" style="display:inline-block; padding:12px 26px; background:#0a0a0a; color:#ffffff; text-decoration:none; font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase;">Mua Sắm Ngay</a>
             </div>
         <% } else { %>

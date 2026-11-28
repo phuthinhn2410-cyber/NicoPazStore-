@@ -115,13 +115,13 @@
             <a href="WishlistServlet">Sản phẩm yêu thích</a>
             <a href="cart.jsp">Giỏ hàng &amp; Voucher</a>
             <a href="login.jsp">Đăng nhập thành viên</a>
-            <a href="javascript:void(0)" onclick="alert('KENTO® hỗ trợ đổi size miễn phí trong 7 ngày với sản phẩm còn nguyên tem mác!');">Chính sách đổi size 7 ngày</a>
+            <a href="javascript:void(0)" onclick="alert('LENINN® hỗ trợ đổi size miễn phí trong 7 ngày với sản phẩm còn nguyên tem mác!');">Chính sách đổi size 7 ngày</a>
         </div>
 
         <div class="nr-footer-col">
-            <h4>KENTO&reg; Club</h4>
+            <h4>LENINN&reg; Club</h4>
             <p>Đăng ký email để nhận thông báo sớm nhất mỗi lần Restock &amp; Drop giới hạn.</p>
-            <form class="nr-newsletter" onsubmit="event.preventDefault(); alert('Đăng ký KENTO® Club thành công! Nhập mã NOIR10 để giảm 10% đơn đầu tiên.');">
+            <form class="nr-newsletter" onsubmit="event.preventDefault(); alert('Đăng ký LENINN® Club thành công! Nhập mã NOIR10 để giảm 10% đơn đầu tiên.');">
                 <input type="email" placeholder="Email của bạn..." required />
                 <button type="submit">Join</button>
             </form>
@@ -129,7 +129,7 @@
     </div>
 
     <div class="nr-footer-bottom">
-        <span>&copy; 2026 KENTO&reg; STUDIO VIETNAM. ALL RIGHTS RESERVED.</span>
+        <span>&copy; 2026 LENINN&reg; STUDIO VIETNAM. ALL RIGHTS RESERVED.</span>
         <span>LOCAL STREETWEAR &bull; BORN FOR THE STREETS</span>
     </div>
 </footer>

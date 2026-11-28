@@ -36,7 +36,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giỏ Hàng &amp; Thanh Toán — KENTO&reg; STUDIO</title>
+    <title>Giỏ Hàng &amp; Thanh Toán — LENINN&reg; STUDIO</title>
     <style>
         body { background: #fafafa; margin: 0; color: #0a0a0a; }
         .cart-wrap {
@@ -266,7 +266,7 @@
 
         <% if (cart == null || cart.isEmpty()) { %>
             <div class="panel" style="text-align:center; padding:56px 20px;">
-                <p style="font-size:15px; color:#52525b; margin:0 0 20px;">Giỏ hàng KENTO&reg; của bạn đang trống.</p>
+                <p style="font-size:15px; color:#52525b; margin:0 0 20px;">Giỏ hàng LENINN&reg; của bạn đang trống.</p>
                 <a href="HomeServlet#shop" class="btn-mini" style="padding:13px 28px; text-decoration:none;">Khám Phá Bộ Sưu Tập</a>
             </div>
         <% } else { %>

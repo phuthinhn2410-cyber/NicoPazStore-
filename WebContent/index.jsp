@@ -33,20 +33,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KENTO&reg; STUDIO — Local Brand Streetwear Vietnam</title>
-    <meta name="description" content="KENTO Studio — Thương hiệu thời trang Local Brand Streetwear Việt Nam: Áo thun Boxy, Baby Tee, Hoodie, Jacket, Jeans và bộ sưu tập KENTO x Hello Kitty chính hãng.">
-    <meta name="keywords" content="KENTO, KENTO Studio, local brand vietnam, streetwear, boxy tee, baby tee, hoodie, jeans, hello kitty">
+    <title>LENINN&reg; STUDIO — Local Brand Streetwear Vietnam</title>
+    <meta name="description" content="LENINN Studio — Thương hiệu thời trang Local Brand Streetwear Việt Nam: Áo thun Boxy, Baby Tee, Hoodie, Jacket, Jeans và bộ sưu tập LENINN x Hello Kitty chính hãng.">
+    <meta name="keywords" content="LENINN, LENINN Studio, local brand vietnam, streetwear, boxy tee, baby tee, hoodie, jeans, hello kitty">
     <meta name="robots" content="index, follow">
-    <meta property="og:site_name" content="KENTO STUDIO">
-    <meta property="og:title" content="KENTO® STUDIO — Local Brand Streetwear Vietnam">
-    <meta property="og:description" content="Khám phá bộ sưu tập KENTO Studio mới nhất: Áo thun Boxy Heavyweight, Baby Tee, Hoodie &amp; Jacket, Raw Denim Jeans.">
+    <meta property="og:site_name" content="LENINN STUDIO">
+    <meta property="og:title" content="LENINN® STUDIO — Local Brand Streetwear Vietnam">
+    <meta property="og:description" content="Khám phá bộ sưu tập LENINN Studio mới nhất: Áo thun Boxy Heavyweight, Baby Tee, Hoodie &amp; Jacket, Raw Denim Jeans.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://cdn.hstatic.net/themes/200001023102/1001485639/14/idx_hp1_slide_img.png?v=833">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ClothingStore",
-      "name": "KENTO STUDIO",
+      "name": "LENINN STUDIO",
       "description": "Local Brand Streetwear Việt Nam với các dòng sản phẩm Boxy Tee, Baby Tee, Hoodie, Jacket và Denim.",
       "address": {
         "@type": "PostalAddress",
@@ -915,7 +915,7 @@
         }
         .btn-copy-v:hover { background: #d4d4d8; }
 
-        /* SECTION 4.5: KENTO FEEDBACK COLLAGE */
+        /* SECTION 4.5: LENINN FEEDBACK COLLAGE */
         .feedback-section {
             max-width: 1360px;
             margin: 0 auto;
@@ -1092,7 +1092,7 @@
         .editorial-marquee-track {
             display: flex;
             width: max-content;
-            animation: kentoMarquee 28s linear infinite;
+            animation: leninnMarquee 28s linear infinite;
         }
         .editorial-marquee:hover .editorial-marquee-track {
             animation-play-state: paused;
@@ -1113,7 +1113,7 @@
             font-size: 9px;
             opacity: 0.55;
         }
-        @keyframes kentoMarquee {
+        @keyframes leninnMarquee {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
         }
@@ -1294,17 +1294,17 @@
     <div class="editorial-marquee" aria-hidden="true">
         <div class="editorial-marquee-track">
             <div class="editorial-marquee-group">
-                <span>KENTO&reg; STUDIO</span><span class="editorial-marquee-dot">&#10022;</span>
+                <span>LENINN&reg; STUDIO</span><span class="editorial-marquee-dot">&#10022;</span>
                 <span>NEW 2026 COLLECTION</span><span class="editorial-marquee-dot">&#10022;</span>
                 <span>SLOW TIMES CAMPAIGN</span><span class="editorial-marquee-dot">&#10022;</span>
-                <span>KENTO&reg; x HELLO KITTY</span><span class="editorial-marquee-dot">&#10022;</span>
+                <span>LENINN&reg; x HELLO KITTY</span><span class="editorial-marquee-dot">&#10022;</span>
                 <span>BORN FOR THE STREETS</span><span class="editorial-marquee-dot">&#10022;</span>
             </div>
             <div class="editorial-marquee-group">
-                <span>KENTO&reg; STUDIO</span><span class="editorial-marquee-dot">&#10022;</span>
+                <span>LENINN&reg; STUDIO</span><span class="editorial-marquee-dot">&#10022;</span>
                 <span>NEW 2026 COLLECTION</span><span class="editorial-marquee-dot">&#10022;</span>
                 <span>SLOW TIMES CAMPAIGN</span><span class="editorial-marquee-dot">&#10022;</span>
-                <span>KENTO&reg; x HELLO KITTY</span><span class="editorial-marquee-dot">&#10022;</span>
+                <span>LENINN&reg; x HELLO KITTY</span><span class="editorial-marquee-dot">&#10022;</span>
                 <span>BORN FOR THE STREETS</span><span class="editorial-marquee-dot">&#10022;</span>
             </div>
         </div>
@@ -1318,7 +1318,7 @@
         <div class="campaign-content reveal-right">
             <h2 class="campaign-title">SLOW TIMES CAMPAIGN</h2>
             <p class="campaign-desc">
-                KENTO presents The New 2026 Campaign: Slow Times<br/>
+                LENINN presents The New 2026 Campaign: Slow Times<br/>
                 Understated designs invite a sense of calm. Soft to the touch, made for every day.
             </p>
             <a href="ShopServlet?collection=NEW" class="campaign-btn">XEM THÊM</a>
@@ -1332,7 +1332,7 @@
             <!-- LOOK 1 -->
             <div class="styling-card">
                 <div class="styling-img-wrap">
-                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_1.png?1795712749623" alt="KENTO Styling Look 1" loading="lazy" decoding="async" />
+                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_1.png?1795712749623" alt="LENINN Styling Look 1" loading="lazy" decoding="async" />
                 </div>
                 <div class="hotspot" style="top: 38%; left: 42%;">
                     <a href="ProductDetailServlet?id=48" class="hotspot-dot" aria-label="Xem Minimal Khaki Jacket"></a>
@@ -1361,7 +1361,7 @@
             <!-- LOOK 2 -->
             <div class="styling-card">
                 <div class="styling-img-wrap">
-                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_2.png?1795712749623" alt="KENTO Styling Look 2" loading="lazy" decoding="async" />
+                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_2.png?1795712749623" alt="LENINN Styling Look 2" loading="lazy" decoding="async" />
                 </div>
                 <div class="hotspot" style="top: 34%; left: 43%;">
                     <a href="ProductDetailServlet?id=50" class="hotspot-dot" aria-label="Xem Checkered Track Jacket"></a>
@@ -1390,7 +1390,7 @@
             <!-- LOOK 3 -->
             <div class="styling-card">
                 <div class="styling-img-wrap">
-                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_3.png?1795712749623" alt="KENTO Styling Look 3" loading="lazy" decoding="async" />
+                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_3.png?1795712749623" alt="LENINN Styling Look 3" loading="lazy" decoding="async" />
                 </div>
                 <div class="hotspot" style="top: 47%; left: 48%;">
                     <a href="ProductDetailServlet?id=51" class="hotspot-dot" aria-label="Xem Button Tee (Special Birthday Drop)"></a>
@@ -1408,7 +1408,7 @@
             <!-- LOOK 4 -->
             <div class="styling-card">
                 <div class="styling-img-wrap">
-                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_4.png?1795712749623" alt="KENTO Styling Look 4" loading="lazy" decoding="async" />
+                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_4.png?1795712749623" alt="LENINN Styling Look 4" loading="lazy" decoding="async" />
                 </div>
                 <div class="hotspot" style="top: 34%; left: 53%;">
                     <a href="ProductDetailServlet?id=53" class="hotspot-dot" aria-label="Xem Stand Collar Shirt"></a>
@@ -1441,17 +1441,17 @@
         <div class="editorial-marquee-track">
             <div class="editorial-marquee-group">
                 <span>LIMITED COLLABORATION</span><span class="editorial-marquee-dot">&#10022;</span>
-                <span>KENTO&reg; x HELLO KITTY</span><span class="editorial-marquee-dot">&#10022;</span>
+                <span>LENINN&reg; x HELLO KITTY</span><span class="editorial-marquee-dot">&#10022;</span>
                 <span>FANTASY COLLECTION</span><span class="editorial-marquee-dot">&#10022;</span>
                 <span>SHOP THE DROP NOW</span><span class="editorial-marquee-dot">&#10022;</span>
-                <span>KENTO&reg; STUDIO VIETNAM</span><span class="editorial-marquee-dot">&#10022;</span>
+                <span>LENINN&reg; STUDIO VIETNAM</span><span class="editorial-marquee-dot">&#10022;</span>
             </div>
             <div class="editorial-marquee-group">
                 <span>LIMITED COLLABORATION</span><span class="editorial-marquee-dot">&#10022;</span>
-                <span>KENTO&reg; x HELLO KITTY</span><span class="editorial-marquee-dot">&#10022;</span>
+                <span>LENINN&reg; x HELLO KITTY</span><span class="editorial-marquee-dot">&#10022;</span>
                 <span>FANTASY COLLECTION</span><span class="editorial-marquee-dot">&#10022;</span>
                 <span>SHOP THE DROP NOW</span><span class="editorial-marquee-dot">&#10022;</span>
-                <span>KENTO&reg; STUDIO VIETNAM</span><span class="editorial-marquee-dot">&#10022;</span>
+                <span>LENINN&reg; STUDIO VIETNAM</span><span class="editorial-marquee-dot">&#10022;</span>
             </div>
         </div>
     </div>
@@ -1460,19 +1460,19 @@
     <section class="mid-banner-section reveal-zoom" style="width:100%; background:#ffffff;">
         <a href="ShopServlet?collection=Hello+Kitty" style="display:block; width:100%;">
             <img src="https://cdn.hstatic.net/themes/200001202565/1001507718/14/lv_img_1.png?v=6161"
-                 alt="KENTO Campaign Banner" loading="lazy" decoding="async"
+                 alt="LENINN Campaign Banner" loading="lazy" decoding="async"
                  style="width:100%; height:auto; display:block;" />
         </a>
     </section>
 
-    <!-- SECTION 3: KENTO x HELLO KITTY COLLECTION CAROUSEL -->
+    <!-- SECTION 3: LENINN x HELLO KITTY COLLECTION CAROUSEL -->
     <section class="lv-col-section reveal-up" id="kitty-collection">
         <div class="lv-col-tabs">
-            <span class="lv-col-tab active" style="cursor:default;">KENTO&reg; x HELLO KITTY</span>
+            <span class="lv-col-tab active" style="cursor:default;">LENINN&reg; x HELLO KITTY</span>
         </div>
 
         <div class="lv-carousel-wrap">
-            <!-- PANEL: KENTO x HELLO KITTY -->
+            <!-- PANEL: LENINN x HELLO KITTY -->
             <div id="col-panel-collab" class="lv-carousel-panel active">
                 <button type="button" class="lv-car-arrow prev" onclick="scrollCarousel('track-collab', -1)" aria-label="Trước">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -1510,31 +1510,31 @@
         </div>
     </section>
 
-    <!-- SECTION 4.5: KENTO FEEDBACK -->
-    <section class="feedback-section reveal-up" id="feedback" aria-label="KENTO Feedback">
+    <!-- SECTION 4.5: LENINN FEEDBACK -->
+    <section class="feedback-section reveal-up" id="feedback" aria-label="LENINN Feedback">
         <div class="feedback-head">
-            <h2 class="feedback-title">KENTO&reg; FEEDBACK</h2>
+            <h2 class="feedback-title">LENINN&reg; FEEDBACK</h2>
             <div class="feedback-line"></div>
         </div>
         <div class="feedback-grid">
             <div class="feedback-left">
                 <a href="ShopServlet" class="feedback-tile">
-                    <img src="https://cdn.hstatic.net/themes/200001108416/1001438792/14/imgaView1.jpg?v=94" alt="KENTO Feedback 1" loading="lazy" />
+                    <img src="https://cdn.hstatic.net/themes/200001108416/1001438792/14/imgaView1.jpg?v=94" alt="LENINN Feedback 1" loading="lazy" />
                 </a>
                 <a href="ShopServlet" class="feedback-tile">
-                    <img src="https://cdn.hstatic.net/themes/200001108416/1001438792/14/imgaView2.jpg?v=94" alt="KENTO Feedback 2" loading="lazy" />
+                    <img src="https://cdn.hstatic.net/themes/200001108416/1001438792/14/imgaView2.jpg?v=94" alt="LENINN Feedback 2" loading="lazy" />
                 </a>
             </div>
             <div class="feedback-right">
                 <a href="ShopServlet" class="feedback-tile">
-                    <img src="https://cdn.hstatic.net/themes/200001108416/1001438792/14/imgaView3.jpg?v=94" alt="KENTO Feedback 3" loading="lazy" />
+                    <img src="https://cdn.hstatic.net/themes/200001108416/1001438792/14/imgaView3.jpg?v=94" alt="LENINN Feedback 3" loading="lazy" />
                 </a>
                 <div class="feedback-right-bottom">
                     <a href="ShopServlet" class="feedback-tile">
-                        <img src="https://cdn.hstatic.net/themes/200001108416/1001438792/14/imgaView4.jpg?v=94" alt="KENTO Feedback 4" loading="lazy" />
+                        <img src="https://cdn.hstatic.net/themes/200001108416/1001438792/14/imgaView4.jpg?v=94" alt="LENINN Feedback 4" loading="lazy" />
                     </a>
                     <a href="ShopServlet" class="feedback-tile">
-                        <img src="https://cdn.hstatic.net/themes/200001108416/1001438792/14/imgaView5.jpg?v=94" alt="KENTO Feedback 5" loading="lazy" />
+                        <img src="https://cdn.hstatic.net/themes/200001108416/1001438792/14/imgaView5.jpg?v=94" alt="LENINN Feedback 5" loading="lazy" />
                     </a>
                 </div>
             </div>
@@ -1543,12 +1543,12 @@
 
     <!-- SECTION 5: BRAND STORY -->
     <section id="story" class="story-split">
-        <img class="reveal-left" src="https://cdn.hstatic.net/themes/200001023102/1001485639/14/idx_iwc_img.png?v=833" alt="KENTO Studio Editorial" loading="lazy" decoding="async" />
+        <img class="reveal-left" src="https://cdn.hstatic.net/themes/200001023102/1001485639/14/idx_iwc_img.png?v=833" alt="LENINN Studio Editorial" loading="lazy" decoding="async" />
         <div class="story-body reveal-right">
-            <div class="story-kicker">ABOUT KENTO&reg; STUDIO</div>
+            <div class="story-kicker">ABOUT LENINN&reg; STUDIO</div>
             <h2>BORN FOR THE STREETS.</h2>
             <p>
-                KENTO&reg; Studio ra đời với triết lý đơn giản: thời trang đường phố không cần phô trương để nổi bật. Chúng tôi tập trung tuyệt đối vào phom dáng Boxy Oversized chuẩn xác, vải Cotton 280GSM–420GSM định lượng cao và từng đường chỉ hoàn thiện tỉ mỉ để bạn luôn tự tin trong mọi khoảnh khắc.
+                LENINN&reg; Studio ra đời với triết lý đơn giản: thời trang đường phố không cần phô trương để nổi bật. Chúng tôi tập trung tuyệt đối vào phom dáng Boxy Oversized chuẩn xác, vải Cotton 280GSM–420GSM định lượng cao và từng đường chỉ hoàn thiện tỉ mỉ để bạn luôn tự tin trong mọi khoảnh khắc.
             </p>
             <a href="ShopServlet" class="btn-black-solid">Khám Phá Tất Cả Sản Phẩm</a>
         </div>
@@ -1559,7 +1559,7 @@
     <!-- FLOATING 3-STAR BRAND SUPPORT BUTTON -->
     <div id="lvFloatPopup" class="lv-float-popup">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <strong style="font-size:13px; letter-spacing:1px; text-transform:uppercase;">KENTO&reg; Customer Care</strong>
+            <strong style="font-size:13px; letter-spacing:1px; text-transform:uppercase;">LENINN&reg; Customer Care</strong>
             <button type="button" onclick="document.getElementById('lvFloatPopup').classList.remove('open')" style="background:none; border:none; cursor:pointer; font-size:15px;">&#10005;</button>
         </div>
         <p style="font-size:12.5px; color:#52525b; line-height:1.6; margin:0 0 12px;">Cần tư vấn chọn size hoặc kiểm tra đơn hàng? Dùng mã <strong>NOIR10</strong> để giảm ngay 10%!</p>
@@ -1569,11 +1569,9 @@
         </div>
     </div>
 
-    <button type="button" class="lv-float-btn" onclick="document.getElementById('lvFloatPopup').classList.toggle('open')" title="Hỗ trợ khách hàng KENTO®" aria-label="Hỗ trợ KENTO" style="color:#000000;">
-        <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="2" y="2" width="32" height="32" rx="4" stroke="currentColor" stroke-width="2.6"/>
-            <path d="M10.5 9.5H15V16.6L21.8 9.5H26.8L19.5 17.3L27.2 26.5H21.9L16.3 19.6L15 21V26.5H10.5V9.5Z" fill="currentColor"/>
-            <path d="M27.5 6.5L28.6 9.1L31.2 10.2L28.6 11.3L27.5 13.9L26.4 11.3L23.8 10.2L26.4 9.1L27.5 6.5Z" fill="currentColor"/>
+    <button type="button" class="lv-float-btn" onclick="document.getElementById('lvFloatPopup').classList.toggle('open')" title="Hỗ trợ khách hàng LENINN®" aria-label="Hỗ trợ LENINN" style="color:#000000;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
         </svg>
     </button>
 

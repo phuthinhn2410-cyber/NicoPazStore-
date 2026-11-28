@@ -117,10 +117,10 @@ public class ShopServlet extends HttpServlet {
         if (title != null && !title.trim().isEmpty()) {
             pageLabel = title.trim().toUpperCase();
         } else if (collection != null && !collection.trim().isEmpty() && !"ALL".equalsIgnoreCase(collection)) {
-            if ("Hello Kitty".equalsIgnoreCase(collection)) pageLabel = "KENTO® x HELLO KITTY";
+            if ("Hello Kitty".equalsIgnoreCase(collection)) pageLabel = "LENINN® x HELLO KITTY";
             else if ("BEST SELLER".equalsIgnoreCase(collection)) pageLabel = "BEST SELLERS";
             else if ("NEW".equalsIgnoreCase(collection)) pageLabel = "NEW ARRIVAL";
-            else if ("JEANS".equalsIgnoreCase(collection)) pageLabel = "KENTO® JEANS";
+            else if ("JEANS".equalsIgnoreCase(collection)) pageLabel = "LENINN® JEANS";
             else pageLabel = collection.toUpperCase();
         } else if (category != null && !category.trim().isEmpty() && !"ALL".equalsIgnoreCase(category)) {
             pageLabel = category.toUpperCase();

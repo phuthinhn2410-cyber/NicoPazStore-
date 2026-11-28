@@ -66,11 +66,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= product.getName() %> — KENTO&reg; STUDIO</title>
+    <title><%= product.getName() %> — LENINN&reg; STUDIO</title>
     <meta name="description" content="<%= seoNameSafe %> - <%= nf.format(product.getPrice()) %> VND. <%= seoDescSafe %>">
     <meta name="robots" content="index, follow">
-    <meta property="og:site_name" content="KENTO STUDIO">
-    <meta property="og:title" content="<%= seoNameSafe %> — KENTO® STUDIO">
+    <meta property="og:site_name" content="LENINN STUDIO">
+    <meta property="og:title" content="<%= seoNameSafe %> — LENINN® STUDIO">
     <meta property="og:description" content="<%= seoDescSafe %>">
     <meta property="og:type" content="product">
     <meta property="og:image" content="<%= product.getImage() %>">
@@ -81,7 +81,7 @@
       "name": "<%= seoNameSafe %>",
       "image": "<%= product.getImage() %>",
       "description": "<%= seoDescSafe %>",
-      "brand": { "@type": "Brand", "name": "KENTO" },
+      "brand": { "@type": "Brand", "name": "LENINN" },
       "offers": {
         "@type": "Offer",
         "priceCurrency": "VND",
@@ -651,7 +651,7 @@
         .rev-date { font-size: 12px; color: #a1a1aa; }
         .rev-comment { font-size: 14px; color: #3f3f46; line-height: 1.65; margin: 6px 0 0; }
 
-        /* RECOMMENDATION CAROUSELS (LEVENTS STYLE: KENTO x HELLO KITTY + NEW ARRIVAL) */
+        /* RECOMMENDATION CAROUSELS (LEVENTS STYLE: LENINN x HELLO KITTY + NEW ARRIVAL) */
         .pd-rec-section {
             margin-top: 64px;
             padding-top: 12px;
@@ -1009,10 +1009,10 @@
             </div>
         </section>
 
-        <!-- ĐỀ XUẤT 1: KENTO x HELLO KITTY -->
+        <!-- ĐỀ XUẤT 1: LENINN x HELLO KITTY -->
         <% if (kittyProducts != null && !kittyProducts.isEmpty()) { %>
             <section class="pd-rec-section">
-                <h2 class="pd-rec-heading">KENTO&reg; x HELLO KITTY</h2>
+                <h2 class="pd-rec-heading">LENINN&reg; x HELLO KITTY</h2>
                 <div class="pd-rec-wrap">
                     <button type="button" class="pd-rec-arrow prev" onclick="scrollPdCarousel('pdTrackKitty', -1)" aria-label="Trước">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -1152,7 +1152,7 @@
                         <li>Miễn phí 100% chi phí vận chuyển 2 chiều nếu sản phẩm có lỗi từ nhà sản xuất hoặc giao sai mẫu/size.</li>
                     </ul>
                     <h4>Hướng dẫn yêu cầu đổi hàng</h4>
-                    <p style="margin:0;">Khách hàng vui lòng vào mục <strong>Đơn hàng của tôi</strong> hoặc liên hệ trực tiếp bộ phận KENTO&reg; Customer Care để được hỗ trợ đổi hàng tận nhà trong 24 giờ.</p>
+                    <p style="margin:0;">Khách hàng vui lòng vào mục <strong>Đơn hàng của tôi</strong> hoặc liên hệ trực tiếp bộ phận LENINN&reg; Customer Care để được hỗ trợ đổi hàng tận nhà trong 24 giờ.</p>
                 </div>
             </div>
         </div>

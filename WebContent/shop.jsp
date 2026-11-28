@@ -71,11 +71,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= pageLabel %> — KENTO&reg; STUDIO</title>
-    <meta name="description" content="<%= pageLabel %> tại KENTO Studio — Hiện có <%= totalProducts %> sản phẩm streetwear chính hãng: Áo Thun, Baby Tee, Hoodie, Jacket, Jeans, Phụ Kiện.">
+    <title><%= pageLabel %> — LENINN&reg; STUDIO</title>
+    <meta name="description" content="<%= pageLabel %> tại LENINN Studio — Hiện có <%= totalProducts %> sản phẩm streetwear chính hãng: Áo Thun, Baby Tee, Hoodie, Jacket, Jeans, Phụ Kiện.">
     <meta name="robots" content="index, follow">
-    <meta property="og:site_name" content="KENTO STUDIO">
-    <meta property="og:title" content="<%= pageLabel %> — KENTO® STUDIO">
+    <meta property="og:site_name" content="LENINN STUDIO">
+    <meta property="og:title" content="<%= pageLabel %> — LENINN® STUDIO">
     <meta property="og:type" content="website">
     <style>
         body { background: #ffffff; color: #111111; margin: 0; }
@@ -624,12 +624,12 @@
                                 String activeCol = !collection.isEmpty() ? collection : category;
                                 String[][] cols = {
                                     {"", "Tất cả sản phẩm"},
-                                    {"Hello Kitty", "KENTO® x HELLO KITTY"},
+                                    {"Hello Kitty", "LENINN® x HELLO KITTY"},
                                     {"NEW", "NEW ARRIVAL"},
                                     {"BEST SELLER", "BEST SELLERS"},
-                                    {"Áo Thun", "KENTO® TEE (Áo Thun)"},
-                                    {"Baby Tee", "KENTO® BABY TEE"},
-                                    {"JEANS", "KENTO® JEANS"},
+                                    {"Áo Thun", "LENINN® TEE (Áo Thun)"},
+                                    {"Baby Tee", "LENINN® BABY TEE"},
+                                    {"JEANS", "LENINN® JEANS"},
                                     {"Hoodie & Jacket", "HOODIE & JACKET"},
                                     {"Quần", "BOTTOMS (Quần)"},
                                     {"Phụ Kiện", "ACCESSORIES (Phụ Kiện)"},
@@ -889,10 +889,8 @@
     </div>
 
     <button type="button" class="lv-float-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Lên đầu trang" aria-label="Lên đầu trang" style="color:#000000;">
-        <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="2" y="2" width="32" height="32" rx="4" stroke="currentColor" stroke-width="2.6"/>
-            <path d="M10.5 9.5H15V16.6L21.8 9.5H26.8L19.5 17.3L27.2 26.5H21.9L16.3 19.6L15 21V26.5H10.5V9.5Z" fill="currentColor"/>
-            <path d="M27.5 6.5L28.6 9.1L31.2 10.2L28.6 11.3L27.5 13.9L26.4 11.3L23.8 10.2L26.4 9.1L27.5 6.5Z" fill="currentColor"/>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
         </svg>
     </button>
 
