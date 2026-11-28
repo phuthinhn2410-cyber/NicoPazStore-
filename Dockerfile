@@ -22,4 +22,4 @@ COPY --from=builder /app/ROOT.war /usr/local/tomcat/webapps/ROOT.war
 
 EXPOSE 8080
 
-CMD ["sh", "-c", "if [ -n \"$PORT\" ]; then sed -i \"s/port=\\\"8080\\\"/port=\\\"$PORT\\\"/\" /usr/local/tomcat/conf/server.xml; fi && exec catalina.sh run"]
+CMD ["sh", "-c", "sed -i 's/port=\"8080\" protocol=\"HTTP\\/1.1\"/port=\"'\"${PORT:-8080}\"'\" protocol=\"HTTP\\/1.1\" compression=\"on\" compressionMinSize=\"1024\" compressibleMimeType=\"text\\/html,text\\/xml,text\\/plain,text\\/css,application\\/javascript,application\\/json\"/' /usr/local/tomcat/conf/server.xml && exec catalina.sh run"]

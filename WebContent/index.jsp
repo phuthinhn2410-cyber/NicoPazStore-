@@ -1202,7 +1202,7 @@
 
     <!-- SECTION 1: HERO VIDEO BANNER -->
     <section class="hero-street">
-        <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="auto"
+        <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="metadata"
                poster="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1600&q=85">
             <source src="https://content.pancake.vn/web-media-263/1f/c3/61/bf/d645db5c5c2c9cd230a6d793b96df5d11db0e3df450f4dc0ff5f8f42-w:0-h:0-l:152953759-t:video/mp4.mp4" type="video/mp4" />
         </video>
@@ -1226,19 +1226,19 @@
                         <a href="ProductDetailServlet?id=<%= np.getId() %>" class="lv-col-card">
                             <span class="lv-card-badge">NEW ARRIVAL</span>
                             <div class="lv-col-imgbox <%= npHas2 ? "has-hover-img" : "" %>">
-                                <img class="img-primary" src="<%= npGal[0] %>" alt="<%= np.getName() %>" />
+                                <img class="img-primary" src="<%= npGal[0] %>" alt="<%= np.getName() %>" loading="lazy" decoding="async" />
                                 <% if (npHas2) { %>
-                                    <img class="img-hover" src="<%= npGal[1] %>" alt="<%= np.getName() %> - góc khác" loading="lazy" />
+                                    <img class="img-hover" src="<%= npGal[1] %>" alt="<%= np.getName() %> - góc khác" loading="lazy" decoding="async" />
                                 <% } %>
                                 <span class="lv-col-quickbar">Xem chi tiết</span>
                             </div>
                             <div class="lv-swatches">
                                 <span class="lv-swatch-thumb" title="<%= npColors[0] %>">
-                                    <img src="<%= npGal[0] %>" alt="<%= npColors[0] %>" />
+                                    <img src="<%= npGal[0] %>" alt="<%= npColors[0] %>" loading="lazy" decoding="async" />
                                 </span>
                                 <% if (npColors.length > 1) { String npCol2 = npHas2 ? npGal[1] : npGal[0]; %>
                                     <span class="lv-swatch-thumb" title="<%= npColors[1] %>">
-                                        <img src="<%= npCol2 %>" alt="<%= npColors[1] %>" />
+                                        <img src="<%= npCol2 %>" alt="<%= npColors[1] %>" loading="lazy" decoding="async" />
                                     </span>
                                 <% } %>
                             </div>
@@ -1262,19 +1262,19 @@
                         <a href="ProductDetailServlet?id=<%= bp.getId() %>" class="lv-col-card">
                             <span class="lv-card-badge">BEST SELLER</span>
                             <div class="lv-col-imgbox <%= bpHas2 ? "has-hover-img" : "" %>">
-                                <img class="img-primary" src="<%= bpGal[0] %>" alt="<%= bp.getName() %>" />
+                                <img class="img-primary" src="<%= bpGal[0] %>" alt="<%= bp.getName() %>" loading="lazy" decoding="async" />
                                 <% if (bpHas2) { %>
-                                    <img class="img-hover" src="<%= bpGal[1] %>" alt="<%= bp.getName() %> - góc khác" loading="lazy" />
+                                    <img class="img-hover" src="<%= bpGal[1] %>" alt="<%= bp.getName() %> - góc khác" loading="lazy" decoding="async" />
                                 <% } %>
                                 <span class="lv-col-quickbar">Xem chi tiết</span>
                             </div>
                             <div class="lv-swatches">
                                 <span class="lv-swatch-thumb" title="<%= bpColors[0] %>">
-                                    <img src="<%= bpGal[0] %>" alt="<%= bpColors[0] %>" />
+                                    <img src="<%= bpGal[0] %>" alt="<%= bpColors[0] %>" loading="lazy" decoding="async" />
                                 </span>
                                 <% if (bpColors.length > 1) { String bpCol2 = bpHas2 ? bpGal[1] : bpGal[0]; %>
                                     <span class="lv-swatch-thumb" title="<%= bpColors[1] %>">
-                                        <img src="<%= bpCol2 %>" alt="<%= bpColors[1] %>" />
+                                        <img src="<%= bpCol2 %>" alt="<%= bpColors[1] %>" loading="lazy" decoding="async" />
                                     </span>
                                 <% } %>
                             </div>
@@ -1313,7 +1313,7 @@
     <!-- SECTION 1.8: SLOW TIMES CAMPAIGN -->
     <section class="campaign-split" aria-label="Slow Times Campaign">
         <div class="campaign-media reveal-left">
-            <img src="https://cdn.hstatic.net/themes/200001023102/1001485639/14/idx_hp1_slide_img.png?v=833" alt="SLOW TIMES CAMPAIGN" />
+            <img src="https://cdn.hstatic.net/themes/200001023102/1001485639/14/idx_hp1_slide_img.png?v=833" alt="SLOW TIMES CAMPAIGN" loading="lazy" decoding="async" />
         </div>
         <div class="campaign-content reveal-right">
             <h2 class="campaign-title">SLOW TIMES CAMPAIGN</h2>
@@ -1332,7 +1332,7 @@
             <!-- LOOK 1 -->
             <div class="styling-card">
                 <div class="styling-img-wrap">
-                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_1.png?1795712749623" alt="KENTO Styling Look 1" />
+                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_1.png?1795712749623" alt="KENTO Styling Look 1" loading="lazy" decoding="async" />
                 </div>
                 <div class="hotspot" style="top: 38%; left: 42%;">
                     <a href="ProductDetailServlet?id=48" class="hotspot-dot" aria-label="Xem Minimal Khaki Jacket"></a>
@@ -1361,7 +1361,7 @@
             <!-- LOOK 2 -->
             <div class="styling-card">
                 <div class="styling-img-wrap">
-                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_2.png?1795712749623" alt="KENTO Styling Look 2" />
+                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_2.png?1795712749623" alt="KENTO Styling Look 2" loading="lazy" decoding="async" />
                 </div>
                 <div class="hotspot" style="top: 34%; left: 43%;">
                     <a href="ProductDetailServlet?id=50" class="hotspot-dot" aria-label="Xem Checkered Track Jacket"></a>
@@ -1390,7 +1390,7 @@
             <!-- LOOK 3 -->
             <div class="styling-card">
                 <div class="styling-img-wrap">
-                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_3.png?1795712749623" alt="KENTO Styling Look 3" />
+                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_3.png?1795712749623" alt="KENTO Styling Look 3" loading="lazy" decoding="async" />
                 </div>
                 <div class="hotspot" style="top: 47%; left: 48%;">
                     <a href="ProductDetailServlet?id=51" class="hotspot-dot" aria-label="Xem Button Tee (Special Birthday Drop)"></a>
@@ -1408,7 +1408,7 @@
             <!-- LOOK 4 -->
             <div class="styling-card">
                 <div class="styling-img-wrap">
-                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_4.png?1795712749623" alt="KENTO Styling Look 4" />
+                    <img src="https://bizweb.dktcdn.net/100/603/507/themes/1053325/assets/image_set_4.png?1795712749623" alt="KENTO Styling Look 4" loading="lazy" decoding="async" />
                 </div>
                 <div class="hotspot" style="top: 34%; left: 53%;">
                     <a href="ProductDetailServlet?id=53" class="hotspot-dot" aria-label="Xem Stand Collar Shirt"></a>
@@ -1460,7 +1460,7 @@
     <section class="mid-banner-section reveal-zoom" style="width:100%; background:#ffffff;">
         <a href="ShopServlet?collection=Hello+Kitty" style="display:block; width:100%;">
             <img src="https://cdn.hstatic.net/themes/200001202565/1001507718/14/lv_img_1.png?v=6161"
-                 alt="KENTO Campaign Banner"
+                 alt="KENTO Campaign Banner" loading="lazy" decoding="async"
                  style="width:100%; height:auto; display:block;" />
         </a>
     </section>
@@ -1482,19 +1482,19 @@
                         <a href="ProductDetailServlet?id=<%= cp.getId() %>" class="lv-col-card">
                             <span class="lv-card-badge">LIMITED</span>
                             <div class="lv-col-imgbox <%= cpHas2 ? "has-hover-img" : "" %>">
-                                <img class="img-primary" src="<%= cpGal[0] %>" alt="<%= cp.getName() %>" />
+                                <img class="img-primary" src="<%= cpGal[0] %>" alt="<%= cp.getName() %>" loading="lazy" decoding="async" />
                                 <% if (cpHas2) { %>
-                                    <img class="img-hover" src="<%= cpGal[1] %>" alt="<%= cp.getName() %> - góc khác" loading="lazy" />
+                                    <img class="img-hover" src="<%= cpGal[1] %>" alt="<%= cp.getName() %> - góc khác" loading="lazy" decoding="async" />
                                 <% } %>
                                 <span class="lv-col-quickbar">Xem chi tiết</span>
                             </div>
                             <div class="lv-swatches">
                                 <span class="lv-swatch-thumb" title="<%= cpColors[0] %>">
-                                    <img src="<%= cp.getImage() %>" alt="<%= cpColors[0] %>" />
+                                    <img src="<%= cp.getImage() %>" alt="<%= cpColors[0] %>" loading="lazy" decoding="async" />
                                 </span>
                                 <% if (cpColors.length > 1) { %>
                                     <span class="lv-swatch-thumb" style="filter:grayscale(1) brightness(1.25);" title="<%= cpColors[1] %>">
-                                        <img src="<%= cp.getImage() %>" alt="<%= cpColors[1] %>" />
+                                        <img src="<%= cp.getImage() %>" alt="<%= cpColors[1] %>" loading="lazy" decoding="async" />
                                     </span>
                                 <% } %>
                             </div>
@@ -1543,7 +1543,7 @@
 
     <!-- SECTION 5: BRAND STORY -->
     <section id="story" class="story-split">
-        <img class="reveal-left" src="https://cdn.hstatic.net/themes/200001023102/1001485639/14/idx_iwc_img.png?v=833" alt="KENTO Studio Editorial" />
+        <img class="reveal-left" src="https://cdn.hstatic.net/themes/200001023102/1001485639/14/idx_iwc_img.png?v=833" alt="KENTO Studio Editorial" loading="lazy" decoding="async" />
         <div class="story-body reveal-right">
             <div class="story-kicker">ABOUT KENTO&reg; STUDIO</div>
             <h2>BORN FOR THE STREETS.</h2>

@@ -838,9 +838,9 @@
 
                                 <% String[] pGallery = p.getGalleryImages(); boolean hasSecond = pGallery.length > 1; %>
                                 <a href="ProductDetailServlet?id=<%= p.getId() %>" class="<%= hasSecond ? "has-hover-img" : "" %>">
-                                    <img class="img-primary" src="<%= pGallery[0] %>" alt="<%= p.getName() %>" />
+                                    <img class="img-primary" src="<%= pGallery[0] %>" alt="<%= p.getName() %>" loading="lazy" decoding="async" />
                                     <% if (hasSecond) { %>
-                                        <img class="img-hover" src="<%= pGallery[1] %>" alt="<%= p.getName() %> - góc khác" loading="lazy" />
+                                        <img class="img-hover" src="<%= pGallery[1] %>" alt="<%= p.getName() %> - góc khác" loading="lazy" decoding="async" />
                                     <% } %>
                                 </a>
                             </div>
@@ -849,7 +849,7 @@
                                 <% for (int ci = 0; ci < pColors.length; ci++) {
                                     String swImg = resolveShopSwatchImg(pColors[ci], pGallery, ci);
                                 %>
-                                    <span class="lv-swatch-mini" title="<%= pColors[ci] %>"><img src="<%= swImg %>" alt="<%= pColors[ci] %>" /></span>
+                                    <span class="lv-swatch-mini" title="<%= pColors[ci] %>"><img src="<%= swImg %>" alt="<%= pColors[ci] %>" loading="lazy" decoding="async" /></span>
                                 <% } %>
                             </div>
 

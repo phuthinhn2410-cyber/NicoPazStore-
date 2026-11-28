@@ -66,6 +66,7 @@ public class OrderDAO {
             }
 
             conn.commit();
+            ProductDAO.invalidateCache();
             return orderId;
         } catch (Exception e) {
             e.printStackTrace();

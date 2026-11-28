@@ -49,7 +49,14 @@ public class ProductDetailServlet extends HttpServlet {
 
         ReviewDAO reviewDAO = new ReviewDAO();
         List<Review> reviews = reviewDAO.getReviewsByProduct(id);
-        double avgRating = reviewDAO.getAverageRating(id);
+        double avgRating = 0.0;
+        if (!reviews.isEmpty()) {
+            int sum = 0;
+            for (Review rv : reviews) {
+                sum += rv.getRating();
+            }
+            avgRating = (double) sum / reviews.size();
+        }
         ArrayList<Product> related = productBO.getRelatedProducts(product.getCategory(), id, 4);
 
         ArrayList<Product> kittyProducts = new ArrayList<>();

@@ -1022,12 +1022,12 @@
                             <a href="ProductDetailServlet?id=<%= kp.getId() %>" class="pd-rec-card">
                                 <span class="pd-rec-badge">LIMITED</span>
                                 <div class="pd-rec-imgbox <%= kHas2 ? "has-hover-img" : "" %>">
-                                    <img class="img-primary" src="<%= kGal[0] %>" alt="<%= kp.getName() %>" loading="lazy" />
+                                    <img class="img-primary" src="<%= kGal[0] %>" alt="<%= kp.getName() %>" loading="lazy" decoding="async" />
                                     <% if (kHas2) { %>
-                                        <img class="img-hover" src="<%= kGal[1] %>" alt="<%= kp.getName() %> - góc khác" loading="lazy" />
+                                        <img class="img-hover" src="<%= kGal[1] %>" alt="<%= kp.getName() %> - góc khác" loading="lazy" decoding="async" />
                                     <% } %>
                                 </div>
-                                <div class="pd-rec-swatch"><img src="<%= kGal[0] %>" alt="<%= kp.getName() %>" /></div>
+                                <div class="pd-rec-swatch"><img src="<%= kGal[0] %>" alt="<%= kp.getName() %>" loading="lazy" decoding="async" /></div>
                                 <div class="pd-rec-name"><%= kp.getName() %></div>
                                 <div class="pd-rec-price"><%= nf.format(kp.getPrice()) %> VND</div>
                             </a>
@@ -1053,12 +1053,12 @@
                             <a href="ProductDetailServlet?id=<%= np.getId() %>" class="pd-rec-card">
                                 <span class="pd-rec-badge">NEW ARRIVAL</span>
                                 <div class="pd-rec-imgbox <%= nHas2 ? "has-hover-img" : "" %>">
-                                    <img class="img-primary" src="<%= nGal[0] %>" alt="<%= np.getName() %>" loading="lazy" />
+                                    <img class="img-primary" src="<%= nGal[0] %>" alt="<%= np.getName() %>" loading="lazy" decoding="async" />
                                     <% if (nHas2) { %>
-                                        <img class="img-hover" src="<%= nGal[1] %>" alt="<%= np.getName() %> - góc khác" loading="lazy" />
+                                        <img class="img-hover" src="<%= nGal[1] %>" alt="<%= np.getName() %> - góc khác" loading="lazy" decoding="async" />
                                     <% } %>
                                 </div>
-                                <div class="pd-rec-swatch"><img src="<%= nGal[0] %>" alt="<%= np.getName() %>" /></div>
+                                <div class="pd-rec-swatch"><img src="<%= nGal[0] %>" alt="<%= np.getName() %>" loading="lazy" decoding="async" /></div>
                                 <div class="pd-rec-name"><%= np.getName() %></div>
                                 <div class="pd-rec-price"><%= nf.format(np.getPrice()) %> VND</div>
                             </a>
@@ -1086,7 +1086,7 @@
             <div id="pdPanel-info" class="pd-drawer-panel active">
                 <% if (!isAccessory) { %>
                     <img src="<%= sizeGuideImgUrl %>"
-                         alt="SIZE GUIDE" class="sg-guide-img" />
+                         alt="SIZE GUIDE" class="sg-guide-img" loading="lazy" decoding="async" />
                     <div class="sg-link-center">
                         <a href="#sizeSuggestTable">Hướng dẫn chọn size</a>
                     </div>
