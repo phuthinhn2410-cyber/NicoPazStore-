@@ -12,8 +12,10 @@
     Voucher appliedVoucher = (Voucher) session.getAttribute("appliedVoucher");
     String voucherMsgSuccess = (String) session.getAttribute("voucherMsgSuccess");
     String voucherMsgError = (String) session.getAttribute("voucherMsgError");
+    String cartError = (String) session.getAttribute("cartError");
     session.removeAttribute("voucherMsgSuccess");
     session.removeAttribute("voucherMsgError");
+    session.removeAttribute("cartError");
 
     List<Voucher> activeVouchers = new VoucherDAO().getActiveVouchers();
     NumberFormat nf = NumberFormat.getInstance(new Locale("vi", "VN"));
@@ -257,6 +259,9 @@
         <% if (request.getAttribute("orderError") != null) { %>
             <div class="alert alert-err"><%= request.getAttribute("orderError") %></div>
         <% } %>
+        <% if (cartError != null) { %>
+            <div class="alert alert-err"><%= cartError %></div>
+        <% } %>
         <% if (voucherMsgSuccess != null) { %>
             <div class="alert alert-ok"><%= voucherMsgSuccess %></div>
         <% } %>
@@ -285,11 +290,16 @@
                                     <span class="meta-tag">Size: <%= item.getSize() %></span>
                                     <span class="meta-tag">Màu: <%= item.getColor() %></span>
                                     <span class="meta-tag"><%= nf.format(item.getProduct().getPrice()) %> &#8363;</span>
+                                    <% if (item.getProduct().getStock() <= 0) { %>
+                                        <span class="meta-tag" style="background:#fee2e2; color:#991b1b;">Hết hàng</span>
+                                    <% } else { %>
+                                        <span class="meta-tag" style="background:#ecfdf5; color:#065f46;">Kho còn <%= item.getProduct().getStock() %></span>
+                                    <% } %>
                                 </div>
                                 <form action="CartServlet" method="POST" class="qty-form">
                                     <input type="hidden" name="action" value="update" />
                                     <input type="hidden" name="index" value="<%= i %>" />
-                                    <input type="number" name="quantity" value="<%= item.getQuantity() %>" min="1" max="50" />
+                                    <input type="number" name="quantity" value="<%= item.getQuantity() %>" min="1" max="<%= Math.max(1, item.getProduct().getStock()) %>" />
                                     <button type="submit" class="btn-mini">Cập nhật</button>
                                 </form>
                             </div>

@@ -449,7 +449,31 @@
                                                 <div style="font-size:11px; color:#a1a1aa; text-decoration:line-through;"><%= nf.format(p.getOriginalPrice()) %> &#8363;</div>
                                             <% } %>
                                         </td>
-                                        <td><%= p.getStock() %></td>
+                                        <td>
+                                            <% if (p.getStock() <= 0) { %>
+                                                <span style="display:inline-block; padding:3px 7px; font-size:11px; font-weight:800; background:#fee2e2; color:#991b1b;">Hết hàng (0)</span>
+                                            <% } else if (p.getStock() <= 5) { %>
+                                                <span style="display:inline-block; padding:3px 7px; font-size:11px; font-weight:800; background:#fef3c7; color:#92400e;">Sắp hết (<%= p.getStock() %>)</span>
+                                            <% } else { %>
+                                                <span style="display:inline-block; padding:3px 7px; font-size:11px; font-weight:800; background:#ecfdf5; color:#065f46;">Còn <%= p.getStock() %></span>
+                                            <% } %>
+                                            <div style="display:flex; gap:4px; margin-top:5px;">
+                                                <form action="AdminProductServlet" method="POST" style="margin:0;">
+                                                    <input type="hidden" name="action" value="quickStock" />
+                                                    <input type="hidden" name="id" value="<%= p.getId() %>" />
+                                                    <input type="hidden" name="delta" value="10" />
+                                                    <button type="submit" style="padding:2px 6px; font-size:10px; font-weight:700; border:1px solid #d4d4d8; background:#fff; cursor:pointer;" title="Nhập thêm +10">+10</button>
+                                                </form>
+                                                <% if (p.getStock() > 0) { %>
+                                                    <form action="AdminProductServlet" method="POST" style="margin:0;">
+                                                        <input type="hidden" name="action" value="quickStock" />
+                                                        <input type="hidden" name="id" value="<%= p.getId() %>" />
+                                                        <input type="hidden" name="stockValue" value="0" />
+                                                        <button type="submit" style="padding:2px 6px; font-size:10px; font-weight:700; border:1px solid #fecaca; color:#dc2626; background:#fff; cursor:pointer;" title="Đặt hết hàng">Hết</button>
+                                                    </form>
+                                                <% } %>
+                                            </div>
+                                        </td>
                                         <td style="white-space:nowrap;">
                                             <a href="AdminProductServlet?action=edit&id=<%= p.getId() %>" style="color:#0a0a0a; font-weight:800; text-decoration:none;">Sửa</a> |
                                             <a href="AdminProductServlet?action=delete&id=<%= p.getId() %>" onclick="return confirm('Xóa sản phẩm này?');" style="color:#dc2626; font-weight:700; text-decoration:none;">Xóa</a>

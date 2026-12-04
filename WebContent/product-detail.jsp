@@ -262,6 +262,30 @@
         }
         .pd-price { font-size: 20px; font-weight: 700; color: #111111; }
         .pd-orig { font-size: 14px; color: #a1a1aa; text-decoration: line-through; }
+        .pd-stock-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+        .pd-stock-pill.in-stock { background: #ecfdf5; color: #065f46; }
+        .pd-stock-pill.low-stock { background: #fef3c7; color: #92400e; }
+        .pd-stock-pill.out-stock { background: #fee2e2; color: #991b1b; }
+        .btn-disabled-out {
+            width: 100%;
+            height: 48px;
+            background: #e4e4e7;
+            color: #71717a;
+            border: 1px solid #d4d4d8;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: not-allowed;
+        }
         .pd-rating-inline {
             margin-left: auto;
             display: flex;
@@ -851,10 +875,18 @@
                     </button>
                 </div>
 
+                <% int pStock = product.getStock(); boolean isOutOfStock = pStock <= 0; %>
                 <div class="pd-price-row">
                     <span class="pd-price"><%= nf.format(product.getPrice()) %> VND</span>
                     <% if (product.getOriginalPrice() > product.getPrice()) { %>
                         <span class="pd-orig"><%= nf.format(product.getOriginalPrice()) %> VND</span>
+                    <% } %>
+                    <% if (isOutOfStock) { %>
+                        <span class="pd-stock-pill out-stock">Tạm hết hàng</span>
+                    <% } else if (pStock <= 5) { %>
+                        <span class="pd-stock-pill low-stock">Sắp hết (còn <%= pStock %>)</span>
+                    <% } else { %>
+                        <span class="pd-stock-pill in-stock">Còn hàng (<%= pStock %>)</span>
                     <% } %>
                     <a href="#reviews" class="pd-rating-inline">
                         <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
@@ -919,16 +951,20 @@
                     <div class="qty-row">
                         <span class="opt-label">Số lượng</span>
                         <div class="qty-stepper">
-                            <button type="button" onclick="stepQty(-1)" aria-label="Giảm">&minus;</button>
-                            <input type="number" name="quantity" id="qtyInput" value="1" min="1" max="<%= Math.max(1, product.getStock()) %>" />
-                            <button type="button" onclick="stepQty(1)" aria-label="Tăng">+</button>
+                            <button type="button" onclick="stepQty(-1)" aria-label="Giảm" <%= isOutOfStock ? "disabled" : "" %>>&minus;</button>
+                            <input type="number" name="quantity" id="qtyInput" value="<%= isOutOfStock ? 0 : 1 %>" min="<%= isOutOfStock ? 0 : 1 %>" max="<%= Math.max(1, pStock) %>" <%= isOutOfStock ? "disabled" : "" %> />
+                            <button type="button" onclick="stepQty(1)" aria-label="Tăng" <%= isOutOfStock ? "disabled" : "" %>>+</button>
                         </div>
                     </div>
 
                     <!-- THÊM VÀO GIỎ / MUA NGAY -->
                     <div class="pd-cta-stack">
-                        <button type="submit" class="btn-add-cart" onclick="document.getElementById('buyNowFlag').value='false'">Thêm vào giỏ</button>
-                        <button type="submit" class="btn-buy-now" onclick="document.getElementById('buyNowFlag').value='true'">Mua ngay</button>
+                        <% if (isOutOfStock) { %>
+                            <button type="button" class="btn-disabled-out" disabled>Sản Phẩm Tạm Hết Hàng</button>
+                        <% } else { %>
+                            <button type="submit" class="btn-add-cart" onclick="document.getElementById('buyNowFlag').value='false'">Thêm vào giỏ</button>
+                            <button type="submit" class="btn-buy-now" onclick="document.getElementById('buyNowFlag').value='true'">Mua ngay</button>
+                        <% } %>
                     </div>
                 </form>
 

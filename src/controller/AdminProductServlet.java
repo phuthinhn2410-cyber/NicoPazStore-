@@ -118,6 +118,20 @@ public class AdminProductServlet extends HttpServlet {
             return;
         }
 
+        if ("quickStock".equals(action)) {
+            int pid = Integer.parseInt(request.getParameter("id"));
+            model.dao.ProductDAO productDAO = new model.dao.ProductDAO();
+            String deltaStr = request.getParameter("delta");
+            String setStr = request.getParameter("stockValue");
+            if (setStr != null && !setStr.trim().isEmpty()) {
+                productDAO.setProductStock(pid, Integer.parseInt(setStr.trim()));
+            } else if (deltaStr != null && !deltaStr.trim().isEmpty()) {
+                productDAO.addProductStock(pid, Integer.parseInt(deltaStr.trim()));
+            }
+            response.sendRedirect("AdminProductServlet?tab=products");
+            return;
+        }
+
         if ("updateUserRole".equals(action)) {
             String targetUsername = request.getParameter("username");
             String newRole = request.getParameter("role");

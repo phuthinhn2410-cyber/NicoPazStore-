@@ -274,4 +274,34 @@ public class ProductDAO {
         }
         return false;
     }
+
+    public boolean setProductStock(int id, int newStock) {
+        String sql = "UPDATE products SET stock = ? WHERE id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, Math.max(0, newStock));
+            ps.setInt(2, id);
+            boolean ok = ps.executeUpdate() > 0;
+            if (ok) invalidateCache();
+            return ok;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    public boolean addProductStock(int id, int delta) {
+        String sql = "UPDATE products SET stock = GREATEST(0, stock + ?) WHERE id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, delta);
+            ps.setInt(2, id);
+            boolean ok = ps.executeUpdate() > 0;
+            if (ok) invalidateCache();
+            return ok;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
 }

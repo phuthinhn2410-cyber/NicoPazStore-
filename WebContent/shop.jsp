@@ -400,6 +400,8 @@
             pointer-events: none;
         }
         .lv-card-badge.sale { background: #dc2626; }
+        .lv-card-badge.soldout { background: #71717a; color: #ffffff; }
+        .lv-shop-card.is-soldout .lv-shop-thumb img.img-primary { opacity: 0.45; filter: grayscale(0.45); }
 
         .lv-shop-thumb {
             position: relative;
@@ -814,19 +816,21 @@
                         boolean isLiked = wishlistIds.contains(p.getId());
                         String[] pColors = p.getColorList();
                         String firstColor = pColors[0];
+                        boolean isSoldOut = p.getStock() <= 0;
                     %>
-                        <div class="lv-shop-card">
+                        <div class="lv-shop-card <%= isSoldOut ? "is-soldout" : "" %>">
                             <%
                                 String pBadge = (p.getBadge() != null) ? p.getBadge().trim() : "";
                                 String badgeLabel = "";
-                                if ("NEW".equalsIgnoreCase(pBadge)) badgeLabel = "NEW ARRIVAL";
+                                if (isSoldOut) badgeLabel = "HẾT HÀNG";
+                                else if ("NEW".equalsIgnoreCase(pBadge)) badgeLabel = "NEW ARRIVAL";
                                 else if ("BEST SELLER".equalsIgnoreCase(pBadge)) badgeLabel = "BEST SELLER";
                                 else if ("LIMITED".equalsIgnoreCase(pBadge)) badgeLabel = "LIMITED";
                                 else if ("SALE".equalsIgnoreCase(pBadge) || p.getOriginalPrice() > p.getPrice()) badgeLabel = "SALE";
                                 else if (!pBadge.isEmpty()) badgeLabel = pBadge.toUpperCase();
                             %>
                             <% if (!badgeLabel.isEmpty()) { %>
-                                <span class="lv-card-badge <%= "SALE".equals(badgeLabel) ? "sale" : "" %>"><%= badgeLabel %></span>
+                                <span class="lv-card-badge <%= isSoldOut ? "soldout" : ("SALE".equals(badgeLabel) ? "sale" : "") %>"><%= badgeLabel %></span>
                             <% } %>
                             <div class="lv-shop-thumb">
                                 <button type="button" class="lv-shop-wish <%= isLiked ? "liked" : "" %>"

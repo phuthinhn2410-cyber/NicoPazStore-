@@ -31,17 +31,46 @@ public class CartServlet extends HttpServlet {
         return cart;
     }
 
-    private void addItemToCart(List<CartItem> cart, int id, String size, String color, int qty) {
+    private int getTotalQtyInCartForProduct(List<CartItem> cart, int productId, int excludeIndex) {
+        int total = 0;
+        for (int i = 0; i < cart.size(); i++) {
+            if (i == excludeIndex) continue;
+            CartItem item = cart.get(i);
+            if (item.getProduct().getId() == productId) {
+                total += item.getQuantity();
+            }
+        }
+        return total;
+    }
+
+    private void addItemToCart(HttpSession session, List<CartItem> cart, int id, String size, String color, int qty) {
         ProductBO productBO = new ProductBO();
         Product p = productBO.getProductById(id);
         if (p == null) return;
 
+        if (p.getStock() <= 0) {
+            session.setAttribute("cartError", "Sản phẩm \"" + p.getName() + "\" hiện đã tạm hết hàng!");
+            return;
+        }
+
         String chosenSize = (size != null && !size.trim().isEmpty()) ? size.trim() : p.getSizeList()[0];
         String chosenColor = (color != null && !color.trim().isEmpty()) ? color.trim() : p.getColorList()[0];
         int addQty = Math.max(1, qty);
+        int currentTotalForProduct = getTotalQtyInCartForProduct(cart, id, -1);
+        int remainingAvailable = p.getStock() - currentTotalForProduct;
+
+        if (remainingAvailable <= 0) {
+            session.setAttribute("cartError", "Bạn đã thêm tối đa số lượng còn lại trong kho (" + p.getStock() + " sp) cho \"" + p.getName() + "\".");
+            return;
+        }
+        if (addQty > remainingAvailable) {
+            addQty = remainingAvailable;
+            session.setAttribute("cartError", "Sản phẩm \"" + p.getName() + "\" chỉ còn " + p.getStock() + " sản phẩm trong kho (đã điều chỉnh số lượng).");
+        }
 
         for (CartItem item : cart) {
             if (item.matches(id, chosenSize, chosenColor)) {
+                item.setProduct(p);
                 item.setQuantity(item.getQuantity() + addQty);
                 return;
             }
@@ -66,7 +95,7 @@ public class CartServlet extends HttpServlet {
                     qty = Integer.parseInt(request.getParameter("quantity"));
                 }
             } catch (NumberFormatException ignored) {}
-            addItemToCart(cart, id, size, color, qty);
+            addItemToCart(session, cart, id, size, color, qty);
             session.setAttribute("cart", cart);
             response.sendRedirect("cart.jsp");
         } else if ("remove".equals(action)) {
@@ -114,29 +143,59 @@ public class CartServlet extends HttpServlet {
             try {
                 qty = Integer.parseInt(request.getParameter("quantity"));
             } catch (Exception ignored) {}
-            addItemToCart(cart, id, size, color, qty);
+            addItemToCart(session, cart, id, size, color, qty);
             session.setAttribute("cart", cart);
 
             String buyNow = request.getParameter("buyNow");
-            if ("true".equals(buyNow)) {
+            if ("true".equals(buyNow) && session.getAttribute("cartError") == null) {
                 response.sendRedirect("cart.jsp#checkout");
             } else {
                 response.sendRedirect("cart.jsp");
             }
         } else if ("update".equals(action)) {
             String idxStr = request.getParameter("index");
-            int qty = Integer.parseInt(request.getParameter("quantity"));
+            int qty = 1;
+            try {
+                qty = Integer.parseInt(request.getParameter("quantity"));
+            } catch (NumberFormatException ignored) {}
+
+            int targetIdx = -1;
             if (idxStr != null) {
-                int idx = Integer.parseInt(idxStr);
-                if (idx >= 0 && idx < cart.size() && qty > 0) {
-                    cart.get(idx).setQuantity(qty);
-                }
+                try {
+                    int idx = Integer.parseInt(idxStr);
+                    if (idx >= 0 && idx < cart.size()) targetIdx = idx;
+                } catch (NumberFormatException ignored) {}
             } else if (request.getParameter("id") != null) {
                 int id = Integer.parseInt(request.getParameter("id"));
-                for (CartItem item : cart) {
-                    if (item.getProduct().getId() == id && qty > 0) {
-                        item.setQuantity(qty);
+                for (int i = 0; i < cart.size(); i++) {
+                    if (cart.get(i).getProduct().getId() == id) {
+                        targetIdx = i;
                         break;
+                    }
+                }
+            }
+
+            if (targetIdx >= 0 && qty > 0) {
+                CartItem item = cart.get(targetIdx);
+                ProductBO productBO = new ProductBO();
+                Product fresh = productBO.getProductById(item.getProduct().getId());
+                if (fresh != null) {
+                    item.setProduct(fresh);
+                    if (fresh.getStock() <= 0) {
+                        cart.remove(targetIdx);
+                        session.setAttribute("cartError", "Sản phẩm \"" + fresh.getName() + "\" vừa hết hàng nên đã được gỡ khỏi giỏ.");
+                    } else {
+                        int otherQty = getTotalQtyInCartForProduct(cart, fresh.getId(), targetIdx);
+                        int maxForRow = Math.max(0, fresh.getStock() - otherQty);
+                        if (qty > maxForRow) {
+                            qty = maxForRow;
+                            session.setAttribute("cartError", "Sản phẩm \"" + fresh.getName() + "\" chỉ còn " + fresh.getStock() + " sản phẩm trong kho.");
+                        }
+                        if (qty > 0) {
+                            item.setQuantity(qty);
+                        } else {
+                            cart.remove(targetIdx);
+                        }
                     }
                 }
             }
@@ -163,7 +222,7 @@ public class CartServlet extends HttpServlet {
         } else if ("checkout".equals(action)) {
             User currentUser = (User) session.getAttribute("currentUser");
             if (currentUser == null) {
-                response.sendRedirect("login.jsp");
+                response.sendRedirect("login.jsp?authRequired=1");
                 return;
             }
             if (cart.isEmpty()) {
@@ -195,7 +254,8 @@ public class CartServlet extends HttpServlet {
                 request.setAttribute("orderSuccess", "Đặt hàng thành công (Mã đơn #" + orderId + ")! Cảm ơn " + customerName + " đã mua sắm tại LENINN® STUDIO.");
                 request.setAttribute("lastOrderId", orderId);
             } else {
-                request.setAttribute("orderError", "Có lỗi xảy ra khi đặt hàng, vui lòng thử lại!");
+                String errMsg = orderDAO.getLastError();
+                request.setAttribute("orderError", (errMsg != null && !errMsg.isEmpty()) ? errMsg : "Có lỗi xảy ra khi đặt hàng, vui lòng thử lại!");
             }
             getServletContext().getRequestDispatcher("/cart.jsp").forward(request, response);
         }

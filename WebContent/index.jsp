@@ -218,6 +218,8 @@
             z-index: 4;
             pointer-events: none;
         }
+        .lv-card-badge.soldout { background: #71717a; color: #ffffff; }
+        .lv-col-card.is-soldout .lv-col-imgbox img { opacity: 0.45; filter: grayscale(0.45); }
 
         .lv-col-imgbox {
             position: relative;
@@ -1222,15 +1224,15 @@
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </button>
                 <div id="track-newarr" class="lv-carousel-track">
-                    <% for (Product np : newArrivalProducts) { String[] npColors = np.getColorList(); String[] npGal = np.getGalleryImages(); boolean npHas2 = npGal.length > 1; %>
-                        <a href="ProductDetailServlet?id=<%= np.getId() %>" class="lv-col-card">
-                            <span class="lv-card-badge">NEW ARRIVAL</span>
+                    <% for (Product np : newArrivalProducts) { String[] npColors = np.getColorList(); String[] npGal = np.getGalleryImages(); boolean npHas2 = npGal.length > 1; boolean npSoldOut = np.getStock() <= 0; %>
+                        <a href="ProductDetailServlet?id=<%= np.getId() %>" class="lv-col-card <%= npSoldOut ? "is-soldout" : "" %>">
+                            <span class="lv-card-badge <%= npSoldOut ? "soldout" : "" %>"><%= npSoldOut ? "HẾT HÀNG" : "NEW ARRIVAL" %></span>
                             <div class="lv-col-imgbox <%= npHas2 ? "has-hover-img" : "" %>">
                                 <img class="img-primary" src="<%= npGal[0] %>" alt="<%= np.getName() %>" loading="lazy" decoding="async" />
                                 <% if (npHas2) { %>
                                     <img class="img-hover" src="<%= npGal[1] %>" alt="<%= np.getName() %> - góc khác" loading="lazy" decoding="async" />
                                 <% } %>
-                                <span class="lv-col-quickbar">Xem chi tiết</span>
+                                <span class="lv-col-quickbar"><%= npSoldOut ? "Tạm hết hàng" : "Xem chi tiết" %></span>
                             </div>
                             <div class="lv-swatches">
                                 <span class="lv-swatch-thumb" title="<%= npColors[0] %>">
@@ -1258,15 +1260,15 @@
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </button>
                 <div id="track-bestsell" class="lv-carousel-track">
-                    <% for (Product bp : bestSellerProducts) { String[] bpColors = bp.getColorList(); String[] bpGal = bp.getGalleryImages(); boolean bpHas2 = bpGal.length > 1; %>
-                        <a href="ProductDetailServlet?id=<%= bp.getId() %>" class="lv-col-card">
-                            <span class="lv-card-badge">BEST SELLER</span>
+                    <% for (Product bp : bestSellerProducts) { String[] bpColors = bp.getColorList(); String[] bpGal = bp.getGalleryImages(); boolean bpHas2 = bpGal.length > 1; boolean bpSoldOut = bp.getStock() <= 0; %>
+                        <a href="ProductDetailServlet?id=<%= bp.getId() %>" class="lv-col-card <%= bpSoldOut ? "is-soldout" : "" %>">
+                            <span class="lv-card-badge <%= bpSoldOut ? "soldout" : "" %>"><%= bpSoldOut ? "HẾT HÀNG" : "BEST SELLER" %></span>
                             <div class="lv-col-imgbox <%= bpHas2 ? "has-hover-img" : "" %>">
                                 <img class="img-primary" src="<%= bpGal[0] %>" alt="<%= bp.getName() %>" loading="lazy" decoding="async" />
                                 <% if (bpHas2) { %>
                                     <img class="img-hover" src="<%= bpGal[1] %>" alt="<%= bp.getName() %> - góc khác" loading="lazy" decoding="async" />
                                 <% } %>
-                                <span class="lv-col-quickbar">Xem chi tiết</span>
+                                <span class="lv-col-quickbar"><%= bpSoldOut ? "Tạm hết hàng" : "Xem chi tiết" %></span>
                             </div>
                             <div class="lv-swatches">
                                 <span class="lv-swatch-thumb" title="<%= bpColors[0] %>">
@@ -1478,15 +1480,15 @@
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </button>
                 <div id="track-collab" class="lv-carousel-track">
-                    <% for (Product cp : collabProducts) { String[] cpColors = cp.getColorList(); String[] cpGal = cp.getGalleryImages(); boolean cpHas2 = cpGal.length > 1; %>
-                        <a href="ProductDetailServlet?id=<%= cp.getId() %>" class="lv-col-card">
-                            <span class="lv-card-badge">LIMITED</span>
+                    <% for (Product cp : collabProducts) { String[] cpColors = cp.getColorList(); String[] cpGal = cp.getGalleryImages(); boolean cpHas2 = cpGal.length > 1; boolean cpSoldOut = cp.getStock() <= 0; %>
+                        <a href="ProductDetailServlet?id=<%= cp.getId() %>" class="lv-col-card <%= cpSoldOut ? "is-soldout" : "" %>">
+                            <span class="lv-card-badge <%= cpSoldOut ? "soldout" : "" %>"><%= cpSoldOut ? "HẾT HÀNG" : "LIMITED" %></span>
                             <div class="lv-col-imgbox <%= cpHas2 ? "has-hover-img" : "" %>">
                                 <img class="img-primary" src="<%= cpGal[0] %>" alt="<%= cp.getName() %>" loading="lazy" decoding="async" />
                                 <% if (cpHas2) { %>
                                     <img class="img-hover" src="<%= cpGal[1] %>" alt="<%= cp.getName() %> - góc khác" loading="lazy" decoding="async" />
                                 <% } %>
-                                <span class="lv-col-quickbar">Xem chi tiết</span>
+                                <span class="lv-col-quickbar"><%= cpSoldOut ? "Tạm hết hàng" : "Xem chi tiết" %></span>
                             </div>
                             <div class="lv-swatches">
                                 <span class="lv-swatch-thumb" title="<%= cpColors[0] %>">
