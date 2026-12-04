@@ -6,10 +6,22 @@
 <%@page import="model.bean.Product"%>
 <%@page import="model.bean.Order"%>
 <%@page import="model.bean.OrderDetail"%>
+<%@page import="model.bean.User"%>
 <%@page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%
+    User currentUser = (session != null) ? (User) session.getAttribute("currentUser") : null;
+    if (currentUser == null) {
+        response.sendRedirect("login.jsp?authRequired=1");
+        return;
+    }
+    if (!currentUser.isAdmin()) {
+        response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+        request.getRequestDispatcher("/403.jsp").forward(request, response);
+        return;
+    }
     ArrayList<Product> list = (ArrayList<Product>) request.getAttribute("productList");
     List<Order> allOrders = (List<Order>) request.getAttribute("allOrders");
+    List<User> allUsers = (List<User>) request.getAttribute("allUsers");
     Product editP = (Product) request.getAttribute("editProduct");
     Double totalRevenueObj = (Double) request.getAttribute("totalRevenue");
     Integer pendingObj = (Integer) request.getAttribute("pendingOrders");
@@ -181,9 +193,106 @@
         <div class="adm-tabs">
             <a href="AdminProductServlet?tab=products" class="adm-tab <%= "products".equals(activeTab) ? "active" : "" %>">Quản Lý Sản Phẩm (<%= (list != null) ? list.size() : 0 %>)</a>
             <a href="AdminProductServlet?tab=orders" class="adm-tab <%= "orders".equals(activeTab) ? "active" : "" %>">Quản Lý Đơn Hàng (<%= (allOrders != null) ? allOrders.size() : 0 %>)</a>
+            <a href="AdminProductServlet?tab=users" class="adm-tab <%= "users".equals(activeTab) ? "active" : "" %>">Quản Lý Tài Khoản (<%= (allUsers != null) ? allUsers.size() : 0 %>)</a>
         </div>
 
-        <% if ("orders".equals(activeTab)) { %>
+        <% if ("users".equals(activeTab)) { %>
+            <% if (request.getAttribute("adminUserSuccess") != null) { %>
+                <div style="padding:12px 16px; margin-bottom:18px; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:13px; font-weight:700;">
+                    <%= request.getAttribute("adminUserSuccess") %>
+                </div>
+            <% } %>
+            <% if (request.getAttribute("adminUserError") != null) { %>
+                <div style="padding:12px 16px; margin-bottom:18px; background:#fef2f2; color:#dc2626; border:1px solid #fecaca; font-size:13px; font-weight:700;">
+                    <%= request.getAttribute("adminUserError") %>
+                </div>
+            <% } %>
+            <div class="adm-prod-grid">
+                <div class="adm-panel">
+                    <h3>Tạo Tài Khoản Mới</h3>
+                    <form action="AdminProductServlet" method="POST" class="adm-form">
+                        <input type="hidden" name="action" value="createUser" />
+                        <label>Tên đăng nhập</label>
+                        <input type="text" name="username" placeholder="VD: khach02" required />
+                        <label>Mật khẩu</label>
+                        <input type="password" name="password" placeholder="Ít nhất 4 ký tự" minlength="4" required />
+                        <label>Họ và tên</label>
+                        <input type="text" name="fullname" placeholder="VD: Nguyễn Văn A" required />
+                        <label>Địa chỉ</label>
+                        <input type="text" name="address" placeholder="VD: Đà Nẵng" required />
+                        <label>Vai trò (Role)</label>
+                        <select name="role">
+                            <option value="CUSTOMER">Khách hàng (CUSTOMER)</option>
+                            <option value="ADMIN">Quản trị viên (ADMIN)</option>
+                        </select>
+                        <button type="submit" class="adm-btn">Tạo Tài Khoản</button>
+                    </form>
+                </div>
+
+                <div class="adm-panel">
+                    <h3>Danh Sách Tài Khoản &amp; Phân Quyền</h3>
+                    <div style="overflow-x:auto;">
+                        <table class="adm-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Họ Tên &amp; Địa Chỉ</th>
+                                    <th>Vai Trò</th>
+                                    <th>Trạng Thái</th>
+                                    <th>Phân Quyền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (allUsers != null) {
+                                    for (User u : allUsers) {
+                                        boolean isSelf = currentUser.getUsername().equalsIgnoreCase(u.getUsername());
+                                %>
+                                    <tr>
+                                        <td>
+                                            <strong><%= u.getUsername() %></strong>
+                                            <% if (isSelf) { %><span style="font-size:11px; color:#16a34a; font-weight:700;"> (Bạn)</span><% } %>
+                                        </td>
+                                        <td>
+                                            <strong><%= u.getFullname() %></strong><br/>
+                                            <span style="font-size:12px; color:#52525b;"><%= u.getAddress() %></span>
+                                        </td>
+                                        <td>
+                                            <span style="padding:4px 8px; font-size:11px; font-weight:800; background:<%= u.isAdmin() ? "#0a0a0a" : "#f4f4f5" %>; color:<%= u.isAdmin() ? "#ffffff" : "#0a0a0a" %>;">
+                                                <%= u.getRole() %>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span style="font-size:12px; font-weight:700; color:<%= u.isActive() ? "#16a34a" : "#dc2626" %>;">
+                                                <%= u.isActive() ? "Hoạt động" : "Đã khóa" %>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <form action="AdminProductServlet" method="POST" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                                                <input type="hidden" name="action" value="updateUserRole" />
+                                                <input type="hidden" name="username" value="<%= u.getUsername() %>" />
+                                                <select name="role" class="status-select" <%= isSelf ? "disabled" : "" %>>
+                                                    <option value="CUSTOMER" <%= !u.isAdmin() ? "selected" : "" %>>CUSTOMER</option>
+                                                    <option value="ADMIN" <%= u.isAdmin() ? "selected" : "" %>>ADMIN</option>
+                                                </select>
+                                                <select name="active" class="status-select" <%= isSelf ? "disabled" : "" %>>
+                                                    <option value="1" <%= u.isActive() ? "selected" : "" %>>Mở khóa</option>
+                                                    <option value="0" <%= !u.isActive() ? "selected" : "" %>>Khóa</option>
+                                                </select>
+                                                <% if (!isSelf) { %>
+                                                    <button type="submit" class="btn-save-st">Lưu</button>
+                                                <% } else { %>
+                                                    <span style="font-size:11px; color:#71717a;">Đang dùng</span>
+                                                <% } %>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                <% } } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        <% } else if ("orders".equals(activeTab)) { %>
             <div class="adm-panel">
                 <h3>Danh Sách Toàn Bộ Đơn Hàng</h3>
                 <div style="overflow-x:auto;">

@@ -396,12 +396,14 @@
                     <div id="nrAccountDropdown" class="account-dropdown">
                         <div class="account-dropdown-head">
                             <div class="account-dropdown-name"><%= headerUser.getFullname() %></div>
-                            <div class="account-dropdown-role"><%= headerUser.getRole() %></div>
+                            <div class="account-dropdown-role"><%= headerUser.getRoleLabel() %></div>
                         </div>
-                        <% if ("ADMIN".equals(headerUser.getRole())) { %>
+                        <% if (headerUser.isAdmin()) { %>
                             <a href="AdminProductServlet"><span>Admin Dashboard</span></a>
                             <a href="AdminProductServlet?tab=orders"><span>Quản lý đơn hàng</span></a>
+                            <a href="AdminProductServlet?tab=users"><span>Quản lý tài khoản</span></a>
                         <% } %>
+                        <a href="ProfileServlet"><span>Hồ sơ cá nhân</span></a>
                         <a href="OrderServlet"><span>Đơn hàng của tôi</span></a>
                         <a href="WishlistServlet"><span>Sản phẩm yêu thích</span><strong id="headerWishlistCount"><%= wishlistCount %></strong></a>
                         <a href="cart.jsp"><span>Giỏ hàng</span><strong><%= totalItems %></strong></a>

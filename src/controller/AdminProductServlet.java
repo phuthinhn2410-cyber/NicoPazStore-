@@ -13,21 +13,35 @@ import model.bean.Order;
 import model.bean.Product;
 import model.bean.User;
 import model.bo.ProductBO;
+import model.bo.UserBO;
 import model.dao.OrderDAO;
 
 @WebServlet("/AdminProductServlet")
 public class AdminProductServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
+    private boolean ensureAdmin(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        User currentUser = (session != null) ? (User) session.getAttribute("currentUser") : null;
+        if (currentUser == null) {
+            response.sendRedirect("login.jsp?authRequired=1");
+            return false;
+        }
+        if (!currentUser.isAdmin()) {
+            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+            getServletContext().getRequestDispatcher("/403.jsp").forward(request, response);
+            return false;
+        }
+        return true;
+    }
+
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
 
-        HttpSession session = request.getSession(false);
-        User currentUser = (session != null) ? (User) session.getAttribute("currentUser") : null;
-        if (currentUser == null || !"ADMIN".equals(currentUser.getRole())) {
-            response.sendRedirect("login.jsp");
+        if (!ensureAdmin(request, response)) {
             return;
         }
 
@@ -48,15 +62,32 @@ public class AdminProductServlet extends HttpServlet {
         }
 
         OrderDAO orderDAO = new OrderDAO();
+        UserBO userBO = new UserBO();
         ArrayList<Product> list = productBO.getAllProducts(null, null);
         List<Order> allOrders = orderDAO.getAllOrders();
+        List<User> allUsers = userBO.getAllUsers();
         double totalRevenue = orderDAO.getTotalRevenue();
         int pendingOrders = orderDAO.getPendingOrderCount();
         int totalStock = 0;
         for (Product p : list) totalStock += p.getStock();
 
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            Object flashOk = session.getAttribute("adminUserSuccess");
+            Object flashErr = session.getAttribute("adminUserError");
+            if (flashOk != null) {
+                request.setAttribute("adminUserSuccess", flashOk);
+                session.removeAttribute("adminUserSuccess");
+            }
+            if (flashErr != null) {
+                request.setAttribute("adminUserError", flashErr);
+                session.removeAttribute("adminUserError");
+            }
+        }
+
         request.setAttribute("productList", list);
         request.setAttribute("allOrders", allOrders);
+        request.setAttribute("allUsers", allUsers);
         request.setAttribute("totalRevenue", totalRevenue);
         request.setAttribute("pendingOrders", pendingOrders);
         request.setAttribute("totalStock", totalStock);
@@ -70,20 +101,56 @@ public class AdminProductServlet extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
 
-        HttpSession session = request.getSession(false);
-        User currentUser = (session != null) ? (User) session.getAttribute("currentUser") : null;
-        if (currentUser == null || !"ADMIN".equals(currentUser.getRole())) {
-            response.sendRedirect("login.jsp");
+        if (!ensureAdmin(request, response)) {
             return;
         }
 
+        HttpSession session = request.getSession(false);
+        User currentUser = (session != null) ? (User) session.getAttribute("currentUser") : null;
         String action = request.getParameter("action");
+
         if ("updateOrderStatus".equals(action)) {
             int orderId = Integer.parseInt(request.getParameter("orderId"));
             String status = request.getParameter("status");
             OrderDAO orderDAO = new OrderDAO();
             orderDAO.updateOrderStatus(orderId, status);
             response.sendRedirect("AdminProductServlet?tab=orders");
+            return;
+        }
+
+        if ("updateUserRole".equals(action)) {
+            String targetUsername = request.getParameter("username");
+            String newRole = request.getParameter("role");
+            boolean active = "1".equals(request.getParameter("active"));
+            if (currentUser != null && currentUser.getUsername().equalsIgnoreCase(targetUsername)
+                    && (!"ADMIN".equalsIgnoreCase(newRole) || !active)) {
+                session.setAttribute("adminUserError", "Không thể tự hạ quyền hoặc tự khóa tài khoản đang đăng nhập!");
+            } else {
+                UserBO userBO = new UserBO();
+                if (userBO.updateUserRoleAndStatus(targetUsername, newRole, active)) {
+                    session.setAttribute("adminUserSuccess", "Đã cập nhật quyền & trạng thái cho tài khoản \"" + targetUsername + "\".");
+                } else {
+                    session.setAttribute("adminUserError", "Cập nhật tài khoản thất bại.");
+                }
+            }
+            response.sendRedirect("AdminProductServlet?tab=users");
+            return;
+        }
+
+        if ("createUser".equals(action)) {
+            String username = request.getParameter("username");
+            String password = request.getParameter("password");
+            String fullname = request.getParameter("fullname");
+            String address = request.getParameter("address");
+            String role = request.getParameter("role");
+            UserBO userBO = new UserBO();
+            User u = new User(username, password, fullname, address, role, true);
+            if (userBO.createUserByAdmin(u)) {
+                session.setAttribute("adminUserSuccess", "Đã tạo tài khoản \"" + username + "\" (" + ("ADMIN".equalsIgnoreCase(role) ? "ADMIN" : "CUSTOMER") + ").");
+            } else {
+                session.setAttribute("adminUserError", "Tên đăng nhập đã tồn tại hoặc thông tin không hợp lệ.");
+            }
+            response.sendRedirect("AdminProductServlet?tab=users");
             return;
         }
 

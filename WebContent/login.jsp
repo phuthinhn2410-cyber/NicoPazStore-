@@ -111,6 +111,11 @@
             </a>
             <p class="auth-sub">Đăng nhập tài khoản thành viên LENINN&reg; Studio</p>
 
+            <% if ("1".equals(request.getParameter("locked"))) { %>
+                <div class="alert alert-err">Tài khoản của bạn đã bị khóa bởi quản trị viên.</div>
+            <% } else if ("1".equals(request.getParameter("authRequired"))) { %>
+                <div class="alert alert-err">Vui lòng đăng nhập tài khoản Khách hàng hoặc Admin để tiếp tục.</div>
+            <% } %>
             <% if (request.getAttribute("error") != null) { %>
                 <div class="alert alert-err"><%= request.getAttribute("error") %></div>
             <% } %>
