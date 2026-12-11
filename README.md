@@ -9,7 +9,7 @@
 ## 1. Thành Viên Nhóm & Phân Công
 | STT | Họ và Tên | MSSV | Vai Trò | Đóng Góp Chính |
 |---|---|---|---|---|
-| 1 | **Nguyễn Phú Thịnh** | `102240400` | Trưởng nhóm | Kiến trúc MVC, CSDL 7 bảng, JDBC Connection Pool & Cache, `AuthFilter` phân quyền 3 cấp, Transaction đặt/hủy đơn hoàn kho, Deploy Render + Aiven MySQL & kiểm thử |
+| 1 | **Nguyễn Phú Thịnh** | `102240400` | **Nhóm trưởng** | Kiến trúc MVC, CSDL 7 bảng, JDBC Connection Pool & Cache, `AuthFilter` phân quyền 3 cấp, Transaction đặt/hủy đơn hoàn kho, Deploy Render + Aiven MySQL & kiểm thử |
 | 2 | **Lê Phú Quang** | `102240389` | Thành viên | Giao diện Trang chủ (`HomeServlet`), Shop & bộ lọc đa tiêu chí (`ShopServlet`), Chi tiết SP & gallery theo màu (`ProductDetailServlet`), Wishlist AJAX, Đánh giá, SEO & dữ liệu 55 sản phẩm |
 | 3 | **Phan Quang Đăng Khoa** | `102240374` | Thành viên | Giỏ hàng & Voucher kiểm tra tồn kho (`CartServlet`), Hồ sơ cá nhân & đổi mật khẩu (`ProfileServlet`), Lịch sử/hủy đơn (`OrderServlet`), Admin Dashboard CRUD SP, xử lý đơn & quản lý tài khoản (`AdminProductServlet`) |
 
@@ -22,7 +22,7 @@
 - `src/model/dao/`: `DBConnection` (Connection Pool + hỗ trợ biến môi trường Cloud), `UserDAO`, `ProductDAO`, `OrderDAO`, `VoucherDAO`, `ReviewDAO`, `WishlistDAO`
 - `WebContent/`: `index.jsp`, `shop.jsp`, `product-detail.jsp`, `cart.jsp`, `orders.jsp`, `wishlist.jsp`, `profile.jsp`, `login.jsp`, `register.jsp`, `403.jsp`, `admin-products.jsp`, `header.jsp`, `footer.jsp`, `robots.txt`, `WEB-INF/web.xml`, `WEB-INF/lib/mysql-connector-j-8.3.0.jar`
 - `database/`:
-  - `noithat_db.sql`: Script SQL đầy đủ tạo database `noithat_db`, 7 bảng và dữ liệu mẫu (chạy trên XAMPP/MySQL Workbench local).
+  - `leninn_store_db.sql`: Script SQL đầy đủ tạo database `noithat_db`, 7 bảng và dữ liệu mẫu (chạy trên XAMPP/MySQL Workbench local).
   - `noithat_db_cloud.sql`: Script SQL dành cho Cloud DB (không chứa `CREATE DATABASE` / `USE`).
 - `Dockerfile` & `DEPLOY_GUIDE.md`: Đóng gói Apache Tomcat 9 + JDK 17 để deploy lên Render/Cloud.
 
@@ -31,7 +31,7 @@
 ## 3. Hướng Dẫn Cài Đặt & Chạy Local (Eclipse + Tomcat 9 + XAMPP MySQL)
 1. **Import Cơ sở dữ liệu:**
    - Mở XAMPP → Start **MySQL** (mặc định code đang cấu hình fallback `localhost:3307`, hoặc đặt biến môi trường `DB_PORT=3306` nếu MySQL chạy cổng `3306`).
-   - Import file `database/noithat_db.sql` vào MySQL.
+   - Import file `database/leninn_store_db.sql` vào MySQL.
 2. **Mở Project trong Eclipse:**
    - Chọn **File → Open Projects from File System...** → chọn thư mục `NoiThatStore_MVC` → **Finish**.
    - Đã có sẵn `WebContent/WEB-INF/lib/mysql-connector-j-8.3.0.jar`.

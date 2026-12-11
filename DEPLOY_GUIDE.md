@@ -14,7 +14,7 @@ Project đã được cấu hình sẵn sàng cho môi trường production (Tom
 
 1. **Tạo MySQL Database Online:**
    - Dùng **Aiven.io** (gói Free MySQL), **Railway MySQL**, hoặc **Google Cloud SQL**.
-   - Import toàn bộ file `database/noithat_db_cloud.sql` vào database mới (hoặc `database/noithat_db.sql` nếu muốn tự tạo `noithat_db`).
+   - Import toàn bộ file `database/noithat_db_cloud.sql` vào database mới (hoặc `database/leninn_store_db.sql` nếu muốn tự tạo `noithat_db`).
 2. **Đẩy code lên GitHub** rồi tạo Web Service (loại **Docker**) trên Render / Railway / Google Cloud Run.
 3. **Cài biến môi trường (Environment Variables)** trên Cloud:
    - `DB_HOST` = host của MySQL online
@@ -32,7 +32,7 @@ Project đã được cấu hình sẵn sàng cho môi trường production (Tom
 2. Tạo database và nạp dữ liệu:
    ```bash
    mysql -u root -p -e "CREATE DATABASE noithat_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-   mysql -u root -p noithat_db < database/noithat_db.sql
+   mysql -u root -p noithat_db < database/leninn_store_db.sql
    ```
 3. Copy file `deploy/ROOT.war` vào `/var/lib/tomcat9/webapps/ROOT.war` (xóa thư mục `ROOT` cũ nếu có).
 4. Cấu hình biến môi trường DB cho Tomcat (`/etc/default/tomcat9` hoặc `setenv.sh`).
